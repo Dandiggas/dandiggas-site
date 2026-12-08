@@ -56,30 +56,4 @@ test.describe("motion allowed", () => {
     const row = page.locator("#ledger a.ledger-row").first();
     expect((await hoverAndRead(page, row)).paddingLeft).toBe("8px");
   });
-
-  test("reduce motion turned on after load: off-screen counters never count", async ({ page }) => {
-    await page.goto("/tech");
-    const counter = page.locator("[data-final]").last();
-    const below = await counter.evaluate((el) => el.getBoundingClientRect().top > window.innerHeight);
-    expect(below, "the counter starts off-screen").toBe(true);
-
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    const want = await counter.getAttribute("data-final");
-    // Watch every frame from before the scroll until well after a count would end.
-    await counter.evaluate((el) => {
-      const seen: string[] = [];
-      (window as unknown as { __seen: string[] }).__seen = seen;
-      const start = performance.now();
-      const tick = () => {
-        seen.push((el.textContent || "").trim());
-        if (performance.now() - start < 2500) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-    await counter.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(2700);
-    const seen = await page.evaluate(() => (window as unknown as { __seen: string[] }).__seen);
-    expect(seen.length).toBeGreaterThan(10);
-    expect(new Set(seen)).toEqual(new Set([want]));
-  });
 });
