@@ -69,8 +69,7 @@ export default function TechPage() {
       <section className="wrap section">
         <Reveal className="section-head">
           <div>
-            <p className="eyebrow">Start here</p>
-            <h2 className="h2">Three posts, each with the number that made me write it.</h2>
+            <h2 className="h2">Start here</h2>
           </div>
           <a className="link" href="#ledger">All {posts.length} posts ↓</a>
         </Reveal>
@@ -107,8 +106,7 @@ export default function TechPage() {
       <section className="wrap section" id="ledger">
         <Reveal className="section-head">
           <div>
-            <p className="eyebrow">The ledger</p>
-            <h2 className="h2">All posts, by topic.</h2>
+            <h2 className="h2">All posts</h2>
           </div>
           <ThemeFilter themes={THEMES.map((t) => ({ key: t.key, chip: t.chip }))} total={posts.length} />
         </Reveal>
@@ -119,7 +117,6 @@ export default function TechPage() {
             <div key={t.key} className="theme-block" data-theme={t.key}>
               <Reveal className="label" variant="from-left">
                 <h3>{t.label}</h3>
-                <p>{t.description}</p>
               </Reveal>
               <div className="ledger">
                 {group.map((p, i) => (
@@ -135,9 +132,7 @@ export default function TechPage() {
       <section className="wrap section" id="projects">
         <Reveal className="section-head">
           <div>
-            <p className="eyebrow">Built and shown</p>
-            <h2 className="h2">Projects with the screenshot, not just the stack.</h2>
-            <p className="small">Each one links to the post where it was measured.</p>
+            <h2 className="h2">Projects</h2>
           </div>
         </Reveal>
         <div className="built">

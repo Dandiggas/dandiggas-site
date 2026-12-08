@@ -14,7 +14,8 @@ test("a ledger row carries the date, the title, the line and the read time", asy
   // The phone layout drops the read time; the desktop row ends with it.
   if (info.project.name === "mobile") await expect(row.locator(".rt")).toBeHidden();
   else await expect(row.locator(".rt")).toContainText(/\d+ min/);
-  await expect(page.locator("#ledger .section-head p.small")).toHaveCount(0);
+  await expect(page.locator("#ledger .section-head p")).toHaveCount(0);
+  await expect(page.locator("#ledger .theme-block .label p")).toHaveCount(0);
   await expect(page.locator("#ledger a.ledger-row .num")).toHaveCount(0);
   await expect(page.locator("#ledger .theme-block .label .n")).toHaveCount(0);
 });
@@ -59,7 +60,7 @@ test("the #ledger link lands with the heading clear of the header", async ({ pag
   const gap = () =>
     page.evaluate(
       () =>
-        document.querySelector("#ledger .eyebrow")!.getBoundingClientRect().top -
+        document.querySelector("#ledger h2")!.getBoundingClientRect().top -
         document.querySelector(".site-header")!.getBoundingClientRect().bottom,
     );
   // Wait for the scroll to settle: the heading sits just under the header,
