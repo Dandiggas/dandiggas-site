@@ -108,7 +108,7 @@ export default function TechPage() {
         <Reveal className="section-head">
           <div>
             <p className="eyebrow">The ledger</p>
-            <h2 className="h2">Every post, grouped by what it proves.</h2>
+            <h2 className="h2">All posts, by topic.</h2>
           </div>
           <ThemeFilter themes={THEMES.map((t) => ({ key: t.key, chip: t.chip }))} total={posts.length} />
         </Reveal>
