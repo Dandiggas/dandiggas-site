@@ -13,7 +13,7 @@ test("footer has five columns and the bottom line", async ({ page }) => {
   await expect(footer.locator("h4")).toHaveText(["Tech", "Music", "Follow", "Elsewhere"]);
   await expect(footer.locator(".cols > div")).toHaveCount(5);
   await expect(footer).toContainText("Keys open doors");
-  await expect(footer).toContainText("Keys for the room and the record.");
+  await expect(footer).toContainText("Producer, keys player and engineer.");
 });
 
 test("header background is not pure white on /tech", async ({ page }) => {

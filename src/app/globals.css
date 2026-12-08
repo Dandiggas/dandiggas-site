@@ -247,7 +247,7 @@ button.chip:hover { border-color: var(--amber); color: var(--amber); }
 .follow-list a:hover svg { color: var(--amber); }
 .follow-list .h { font-family: var(--font-mono), monospace; font-size: 12px; color: var(--muted); }
 
-.subscribe { display: grid; gap: 8px; }
+.subscribe { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .subscribe form { display: flex; gap: 8px; }
 .subscribe input { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--hairline-strong); background: var(--elevated); color: var(--fg); outline: none; transition: border-color 0.25s, box-shadow 0.25s; }
 .subscribe input::placeholder { color: var(--muted-2); }
@@ -267,7 +267,7 @@ button.chip:hover { border-color: var(--amber); color: var(--amber); }
 .now-feed .w .k { font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); margin-right: 6px; }
 .now-feed a.w:hover b { color: var(--amber); }
 
-.now-card { border: 1px solid var(--hairline); border-radius: 16px; background: color-mix(in srgb, var(--surface) 55%, transparent); padding: 22px 22px 20px; display: grid; gap: 16px; margin-top: 8px; }
+.now-card { border: 1px solid var(--hairline); border-radius: 16px; background: color-mix(in srgb, var(--surface) 55%, transparent); padding: 22px 22px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 8px; }
 .now-card .head { display: flex; justify-content: space-between; align-items: baseline; }
 .now-card .head .eyebrow { display: flex; align-items: center; }
 .now-card .follow { padding-top: 4px; }
