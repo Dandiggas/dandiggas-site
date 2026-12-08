@@ -135,12 +135,11 @@
 @media (max-width: 720px) { .lead { font-size: 17px; } }
 
 /* ------------------------------------------------------------------ */
-/* Header: the page colour with blur, a hairline below.                */
+/* Header: the solid page colour, a hairline below.                    */
 /* ------------------------------------------------------------------ */
 .site-header {
   position: sticky; top: 0; z-index: 40;
-  background: color-mix(in srgb, var(--bg) 96%, transparent);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  background: var(--bg);
   border-bottom: 1px solid var(--hairline);
 }
 .site-header .bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
@@ -257,7 +256,7 @@ button.chip:hover { border-color: var(--amber); color: var(--amber); }
 .subscribe .btn { padding: 10px 16px; white-space: nowrap; }
 .subscribe .note { font-size: 12px; color: var(--muted); }
 .subscribe .note a { color: var(--amber); text-decoration: underline; text-underline-offset: 2px; }
-@media (max-width: 420px) { .subscribe form { flex-direction: column; } }
+@media (max-width: 420px) { .subscribe form { flex-direction: column; } .subscribe input { flex: none; } }
 
 .now-feed { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
 .now-feed li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 13.5px; line-height: 1.45; }
@@ -580,7 +579,7 @@ body:has(.brim-root) .nav-link::after { background: var(--brim-ink); }
 /* /tech: the ledger                                                   */
 /* ------------------------------------------------------------------ */
 .tech-hero { padding-top: 72px; padding-bottom: 48px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; align-items: start; }
-.tech-h1 { max-width: 15ch; font-size: 64px; line-height: 1.02; }
+.tech-h1 { max-width: 15ch; font-size: 64px; line-height: 1.02; text-wrap: balance; }
 .tech-hero .lead { margin-top: 20px; }
 .counts { display: grid; grid-template-columns: repeat(3, auto); gap: 28px 40px; justify-content: start; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--hairline); }
 @media (max-width: 960px) { .tech-hero { grid-template-columns: 1fr; gap: 40px; } }
@@ -651,7 +650,7 @@ body:has(.brim-root) .nav-link::after { background: var(--brim-ink); }
 /* /now                                                                */
 /* ------------------------------------------------------------------ */
 .now-page { padding-top: 64px; }
-.now-page h1 { font-size: 52px; line-height: 1.05; margin-top: 12px; }
+.now-page h1 { font-size: 52px; line-height: 1.05; text-wrap: balance; }
 .now-page .lead { margin-top: 16px; }
 .now-page .now-feed { margin-top: 36px; }
 .now-page .now-feed li { grid-template-columns: 96px 1fr; font-size: 15px; padding: 14px 0; }

@@ -13,3 +13,14 @@ test("nothing inside the Now card runs past its padding", async ({ page }) => {
   });
   expect(over).toEqual([]);
 });
+
+// Regression: on a phone the email form stacks, and the field's 170px
+// preferred width became its height.
+for (const path of ["/tech", "/now", "/posts/my-agents-say-done"]) {
+  test(`the email field keeps a normal height on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const heights = await page.locator(".subscribe input").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+    expect(heights.length).toBeGreaterThan(0);
+    for (const h of heights) expect(h).toBeLessThanOrEqual(56);
+  });
+}

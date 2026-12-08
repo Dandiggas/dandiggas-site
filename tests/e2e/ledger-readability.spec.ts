@@ -52,7 +52,7 @@ test("the header hides the text that scrolls under it", async ({ page }) => {
     ctx.fillRect(0, 0, 1, 1);
     return ctx.getImageData(0, 0, 1, 1).data[3] / 255;
   });
-  expect(alpha).toBeGreaterThanOrEqual(0.95);
+  expect(alpha).toBe(1);
 });
 
 test("the #ledger link lands with the heading clear of the header", async ({ page }) => {
