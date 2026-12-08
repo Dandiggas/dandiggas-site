@@ -248,8 +248,8 @@ button.chip:hover { border-color: var(--amber); color: var(--amber); }
 .follow-list .h { font-family: var(--font-mono), monospace; font-size: 12px; color: var(--muted); }
 
 .subscribe { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.subscribe form { display: flex; gap: 8px; }
-.subscribe input { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--hairline-strong); background: var(--elevated); color: var(--fg); outline: none; transition: border-color 0.25s, box-shadow 0.25s; }
+.subscribe form { display: flex; flex-wrap: wrap; gap: 8px; }
+.subscribe input { flex: 1 1 170px; min-width: 0; font: inherit; font-size: 14px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--hairline-strong); background: var(--elevated); color: var(--fg); outline: none; transition: border-color 0.25s, box-shadow 0.25s; }
 .subscribe input::placeholder { color: var(--muted-2); }
 .subscribe input:focus, .subscribe input:focus-visible { border-color: var(--amber); box-shadow: 0 0 0 3px var(--amber-soft); border-radius: 999px; }
 .subscribe input.touched:invalid { border-color: var(--amber); box-shadow: 0 0 0 3px var(--amber-soft); }
