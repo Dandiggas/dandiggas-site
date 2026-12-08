@@ -14,7 +14,7 @@ export interface Post {
   readTime: string;
   /** Theme key from src/content/themes.ts. Groups the post on the ledger. */
   theme: string;
-  /** The number column on the ledger. */
+  /** The post's headline number. Kept in frontmatter; the ledger rows no longer show it. */
   stat: string;
   /** The one-liner under the title on the ledger. */
   line: string;
