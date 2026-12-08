@@ -32,8 +32,8 @@ test.describe("reduce motion on", () => {
     expect((await hoverAndRead(page, card)).transform).toBe("none");
 
     const row = page.locator("#ledger a.ledger-row").first();
-    const r = await hoverAndRead(page, row);
-    expect(r.paddingLeft).toBe("0px");
+    const r = await hoverAndRead(page, row, row.locator(".date"));
+    expect(r.transform).toBe("none");
     expect((await movement(row.locator(".arr"))).transform).toBe("none");
 
     const shot = page.locator("#projects .built .card").first();
@@ -54,6 +54,6 @@ test.describe("motion allowed", () => {
     const card = page.locator(".start .card").first();
     expect((await hoverAndRead(page, card)).transform).not.toBe("none");
     const row = page.locator("#ledger a.ledger-row").first();
-    expect((await hoverAndRead(page, row)).paddingLeft).toBe("8px");
+    expect((await hoverAndRead(page, row, row.locator(".date"))).transform).not.toBe("none");
   });
 });

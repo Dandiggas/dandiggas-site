@@ -9,7 +9,7 @@ export function ProgressBar() {
     let ticking = false;
     const paint = () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      if (ref.current) ref.current.style.width = `${h > 0 ? (window.scrollY / h) * 100 : 0}%`;
+      if (ref.current) ref.current.style.transform = `scaleX(${h > 0 ? window.scrollY / h : 0})`;
       ticking = false;
     };
     const onScroll = () => {
