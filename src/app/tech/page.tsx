@@ -109,7 +109,6 @@ export default function TechPage() {
           <div>
             <p className="eyebrow">The ledger</p>
             <h2 className="h2">Every post, grouped by what it proves.</h2>
-            <p className="small">Date, title, the number, read time. Newest first inside each group. Pick a theme to narrow it.</p>
           </div>
           <ThemeFilter themes={THEMES.map((t) => ({ key: t.key, chip: t.chip }))} total={posts.length} />
         </Reveal>
@@ -121,7 +120,6 @@ export default function TechPage() {
               <Reveal className="label" variant="from-left">
                 <h3>{t.label}</h3>
                 <p>{t.description}</p>
-                <p className="n">{group.length} posts</p>
               </Reveal>
               <div className="ledger">
                 {group.map((p, i) => (

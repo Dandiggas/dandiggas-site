@@ -3,7 +3,7 @@ import type { Post } from "@/lib/posts";
 import { formatDate, readMinutes } from "@/lib/format";
 import { Reveal } from "@/components/motion/Reveal";
 
-/** One post as one hairline row: date, title and line, the number, read time. */
+/** One post as one hairline row: date, title and line, read time. */
 export function LedgerRow({ post, i }: { post: Post; i: number }) {
   return (
     <Reveal i={i} className="ledger-item">
@@ -13,7 +13,6 @@ export function LedgerRow({ post, i }: { post: Post; i: number }) {
           <span className="title">{post.title}</span>
           <span className="sub">{post.line}</span>
         </span>
-        <span className="num">{post.stat}</span>
         <span className="rt">
           {readMinutes(post.readTime)}
           <span className="arr" aria-hidden="true">→</span>

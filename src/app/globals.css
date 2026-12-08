@@ -139,7 +139,7 @@
 /* ------------------------------------------------------------------ */
 .site-header {
   position: sticky; top: 0; z-index: 40;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--hairline);
 }
@@ -220,6 +220,8 @@ button.chip:hover { border-color: var(--amber); color: var(--amber); }
 .stat > span { font-size: 12px; color: var(--muted); }
 
 .section { padding-top: 72px; }
+/* A link to a section (/tech#ledger) lands with its heading clear of the header. */
+.section[id] { scroll-margin-top: calc(var(--header-h) - 32px); }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 20px; }
 .section-head p.small { margin-top: 6px; }
 @media (max-width: 720px) { .section-head { flex-direction: column; align-items: start; } }
@@ -601,15 +603,15 @@ body:has(.brim-root) .nav-link::after { background: var(--brim-ink); }
 .theme-block .label { position: sticky; top: 88px; align-self: start; }
 .theme-block .label h3 { font-size: 17px; }
 .theme-block .label p { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
-.theme-block .label .n { font-family: var(--font-mono), monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 10px; }
 
-/* Ledger rows: an amber bar grows down the left edge on hover, the title
-   takes the accent, the number goes strong, an arrow slides in. */
+/* Ledger rows read like a blog index: the date, the title with one line
+   under it, the read time. On hover an amber bar grows down the left edge,
+   the title takes the accent and an arrow slides in. */
 .ledger { border-top: 1px solid var(--hairline); }
 .ledger-row {
   position: relative;
-  display: grid; grid-template-columns: 112px minmax(0, 1fr) minmax(0, 260px) 64px; gap: 24px; align-items: baseline;
-  padding: 16px 0; border-bottom: 1px solid var(--hairline);
+  display: grid; grid-template-columns: 112px minmax(0, 1fr) 64px; gap: 24px; align-items: baseline;
+  padding: 18px 0; border-bottom: 1px solid var(--hairline);
   transition: padding-left 0.4s var(--ease), background 0.3s;
 }
 .ledger-row::before { content: ""; position: absolute; left: -16px; top: 0; bottom: -1px; width: 2px; background: var(--amber-bright); transform: scaleY(0); transform-origin: top; transition: transform 0.4s var(--ease); }
@@ -619,22 +621,21 @@ body:has(.brim-root) .nav-link::after { background: var(--brim-ink); }
 .ledger-row .rt .arr { display: inline-block; opacity: 0; transition: opacity 0.3s, transform 0.4s var(--ease); margin-left: 4px; color: var(--amber); }
 .ledger-row:hover .rt .arr { opacity: 1; }
 .ledger-row .title, .more-row .title { display: block; font-weight: 600; color: var(--fg-strong); letter-spacing: -0.01em; font-size: 16px; line-height: 1.35; transition: color 0.25s; }
+.ledger-row .title { font-size: 17px; text-wrap: balance; }
 .ledger-row:hover .title { color: var(--amber); }
 .ledger-row .sub, .more-row .sub { display: block; font-size: 13.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
-.ledger-row .num { font-family: var(--font-mono), monospace; font-size: 12.5px; color: var(--amber); text-align: right; line-height: 1.4; transition: color 0.25s; }
-.ledger-row:hover .num { color: var(--fg-strong); }
+.ledger-row .sub { font-size: 14.5px; margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
 /* Tablet (721-960px): the theme label moves above its rows and the columns
    narrow, so the title always gets room and the page never scrolls sideways.
    At 768px the old fixed columns needed 808px before the title got any. */
 @media (max-width: 960px) {
   .theme-block { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .theme-block .label { position: static; }
-  .ledger-row { grid-template-columns: 96px minmax(0, 1fr) minmax(0, 180px) 56px; gap: 16px; }
+  .ledger-row { grid-template-columns: 96px minmax(0, 1fr) 56px; gap: 16px; }
 }
 @media (max-width: 720px) {
   .ledger-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 0; }
   .ledger-row .rt { display: none; }
-  .ledger-row .num { text-align: left; }
   .ledger-row::before { left: -12px; }
 }
 
