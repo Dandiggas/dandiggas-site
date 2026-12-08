@@ -14,10 +14,9 @@ export default function NowPage() {
   return (
     <>
       <section className="wrap-narrow now-page">
-        <p className="eyebrow rise"><span className="live" aria-hidden="true" />Now</p>
         <h1 className="rise" style={{ ["--i" as string]: 1 }}>What I have been up to.</h1>
         <p className="lead rise" style={{ ["--i" as string]: 2 }}>
-          Posts, releases and tools, newest first. The same list feeds the card on the tech page.
+          Posts, releases and tools, newest first.
         </p>
         <NowFeed items={feed} />
       </section>

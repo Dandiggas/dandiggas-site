@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://tech.dandiggas.com"),
   title: "Dan Diggas — Engineer & Musician",
   description:
-    "Daniel Adekugbe (Dan Diggas): backend and AI engineer, session musician and tool builder. Building things that remove friction.",
+    "Daniel Adekugbe (Dan Diggas): backend and AI engineer, session musician and tool builder.",
   alternates: { types: FEED_ALTERNATES },
   twitter: { card: "summary_large_image", site: "@Dandiggastech" },
 };

@@ -275,7 +275,7 @@ button.chip:hover { border-color: var(--amber); color: var(--amber); }
 /* Keep up band and box */
 .keep { margin-top: 88px; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); background: color-mix(in srgb, var(--surface) 45%, transparent); }
 .keep .wrap { display: grid; grid-template-columns: 1fr 420px; gap: 48px; align-items: center; padding-top: 40px; padding-bottom: 40px; }
-.keep h3 { font-size: 22px; margin-top: 6px; }
+.keep h3 { font-size: 22px; }
 .keep .small { margin-top: 6px; max-width: 48ch; }
 .keep .follow { margin-top: 16px; }
 @media (max-width: 860px) { .keep .wrap { grid-template-columns: 1fr; gap: 24px; } }
@@ -727,6 +727,7 @@ body:has(.brim-root) .nav-link::after { background: var(--brim-ink); }
 .proof figcaption .k { font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); white-space: nowrap; }
 
 .next-thread { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--hairline); }
+.next-thread > .h3 { margin-bottom: 16px; }
 .next { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
 .next-item, .next-item .card { height: 100%; }
 .next .card-body { gap: 6px; font-size: 15px; }
@@ -757,7 +758,7 @@ body:has(.brim-root) .nav-link::after { background: var(--brim-ink); }
   .now-strip .cell:last-child { border-bottom: 0; }
 }
 .meet { padding-top: 80px; padding-bottom: 24px; }
-.meet-h2 { font-size: 40px; line-height: 1.1; max-width: 24ch; margin-top: 10px; }
+.meet-h2 { font-size: 40px; line-height: 1.1; max-width: 24ch; }
 .meet .lead { margin-top: 16px; }
 .meet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
 .meet-item, .meet-item .card { height: 100%; }
@@ -806,7 +807,6 @@ body:has(.brim-root) .nav-link::after { background: var(--brim-ink); }
   .bridge { grid-template-columns: 1fr; gap: 8px; }
 }
 .elsewhere { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-.elsewhere .small { margin-top: 6px; }
 .elsewhere .buttons { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 @media (max-width: 720px) { .elsewhere { flex-direction: column; align-items: start; } }
 .now-card .now-all { justify-self: start; font-size: 13px; margin-top: -6px; }

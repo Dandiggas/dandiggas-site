@@ -16,7 +16,6 @@ export default function AboutPage() {
       <Tracks />
       <div className="elsewhere">
         <div>
-          <p className="eyebrow muted">Find me elsewhere</p>
           <p className="small">For live dates, sessions, or to talk about agent systems.</p>
         </div>
         <div className="buttons">

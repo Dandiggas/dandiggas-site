@@ -29,7 +29,7 @@ export const SYSTEMS_TRACK: TrackEntry[] = [
 ];
 
 export const BRIDGE = {
-  label: "Where they meet",
+  label: "Both",
   title: "Brim · The Shed · Keyboard Manual Assistant · AI Studio Agent",
-  line: "Every one of these started as something I did by hand before a show. The engineer fixed what the keys player kept running into.",
+  line: "Each of these started as something I did by hand before a show.",
 };

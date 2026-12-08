@@ -40,11 +40,10 @@ export default function TechPage() {
       {/* Hero: the words, the counts, and the Now card */}
       <section className="wrap tech-hero">
         <div>
-          <p className="eyebrow rise" style={{ ["--i" as string]: 0 }}>Engineer · Writing and projects</p>
-          <Words text="I run AI coding agents all day and write down what actually happened." className="tech-h1" />
+          <Words text="I run AI coding agents all day and write about what happens." className="tech-h1" />
           <p className="lead rise" style={{ ["--i" as string]: 3 }}>
-            Backend and AI infrastructure by day. Local-first tools for security, ops and music the rest of the time.
-            Every post here is measured on my own sessions, and every project ships with its proof.
+            I&rsquo;m a backend and AI engineer. Outside work I build tools for security, ops and music.
+            Everything I write about here, I tested on my own setup first.
           </p>
           <div className="counts rise" style={{ ["--i" as string]: 4 }}>
             {stats.map((s) => (
@@ -61,7 +60,7 @@ export default function TechPage() {
           <NowFeed items={feed} limit={5} />
           <Link className="link now-all" href="/now">Everything on the Now page →</Link>
           <FollowRow label="Follow" items={["rss", "x", "linkedin"]} />
-          <Subscribe note="One email per post, most weeks. Nothing else, ever." />
+          <Subscribe note="One email per post." />
         </aside>
       </section>
 

@@ -23,10 +23,10 @@ function Entry({ e, i }: { e: TrackEntry; i: number }) {
 
 export function Tracks() {
   return (
-    <section className="tracks" aria-label="Two tracks: stage and studio, and systems">
+    <section className="tracks" aria-label="Two timelines: music and software">
       <div className="tracks-head">
-        <p className="eyebrow">Stage and studio</p>
-        <p className="eyebrow">Systems</p>
+        <p className="eyebrow">Music</p>
+        <p className="eyebrow">Software</p>
       </div>
       <div className="track-row">
         <div className="col-left" data-track="stage">
@@ -35,7 +35,7 @@ export function Tracks() {
           ))}
         </div>
         <div className="col-right" data-track="systems">
-          <p className="eyebrow col-eyebrow">Systems</p>
+          <p className="eyebrow col-eyebrow">Software</p>
           {SYSTEMS_TRACK.map((e, i) => (
             <Entry key={e.when + e.title} e={e} i={i} />
           ))}

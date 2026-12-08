@@ -7,10 +7,10 @@ export function KeepUp() {
     <section className="keep-box" aria-label="Keep up">
       <div>
         <h3 className="h3">Keep up</h3>
-        <p className="small">A post most weeks, each one measured on my own agents.</p>
+        <p className="small">A new post most weeks.</p>
         <FollowRow items={["rss", "x", "linkedin", "now"]} />
       </div>
-      <Subscribe note="One email per post, most weeks. Nothing else, ever." />
+      <Subscribe note="One email per post." />
     </section>
   );
 }

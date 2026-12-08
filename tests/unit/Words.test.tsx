@@ -6,7 +6,7 @@ afterEach(cleanup);
 
 describe("Words", () => {
   it("keeps the sentence intact for copy and screen readers", () => {
-    const text = "I run AI coding agents all day and write down what actually happened.";
+    const text = "I run AI coding agents all day and write about what happens.";
     const { container } = render(<Words text={text} />);
     const h1 = container.querySelector("h1")!;
     expect(h1.textContent).toBe(text);

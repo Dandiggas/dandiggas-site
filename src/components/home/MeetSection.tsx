@@ -8,11 +8,10 @@ export function MeetSection() {
   return (
     <section className="wrap meet" aria-labelledby="meet-h">
       <Reveal>
-        <p className="eyebrow">Where the two halves meet</p>
         <h2 id="meet-h" className="meet-h2">
-          Same instinct either way: make the thing that gets out of the way, so the real work can happen.
+          Things I&rsquo;ve built
         </h2>
-        <p className="lead">Keys for the room and the record. Software that has to show its work. The tools below are both at once.</p>
+        <p className="lead">Most of these started as a problem I kept hitting as a musician.</p>
       </Reveal>
       <div className="meet-grid">
         {MEET_CARDS.map((c, i) => (

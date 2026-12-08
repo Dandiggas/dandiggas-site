@@ -6,8 +6,8 @@ import { Reveal } from "@/components/motion/Reveal";
 export function NextInThread({ posts }: { posts: Post[] }) {
   if (!posts.length) return null;
   return (
-    <section className="next-thread" aria-label="Next in this thread">
-      <p className="eyebrow">Next in this thread</p>
+    <section className="next-thread" aria-label="Read next">
+      <h3 className="h3">Read next</h3>
       <div className="next">
         {posts.map((p, i) => (
           <Reveal key={p.slug} i={i} className="next-item">

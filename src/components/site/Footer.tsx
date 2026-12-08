@@ -13,7 +13,7 @@ export function Footer() {
             Dan Diggas
           </Link>
           <p className="line">
-            Keys for the room and the record. Agent systems that have to show their work. London.
+            Producer, keys player and engineer. London.
           </p>
         </div>
         <div>

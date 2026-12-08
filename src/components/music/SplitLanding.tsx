@@ -37,9 +37,8 @@ export function SplitLanding() {
             Engineer
           </h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-white/75">
-            Backend and AI infrastructure by day. Agent systems that have to
-            prove their work, and local-first tools for security, ops and
-            music, the rest of the time.
+            Backend and AI engineer. I write about running AI coding agents,
+            and I build tools for security, ops and music.
           </p>
           <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-amber-300">
             Enter the tech
