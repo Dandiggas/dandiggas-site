@@ -114,7 +114,7 @@
   h1, h2, h3 { letter-spacing: -0.03em; color: var(--fg-strong); font-weight: 700; text-wrap: balance; }
   p { text-wrap: pretty; }
   /* The music and Brim pages keep their own wrapping. */
-  :is(.bg-music-bg, .brim-root) :is(h1, h2, h3, p) { text-wrap: wrap; }
+  body:has(.bg-music-bg, .brim-root) :is(h1, h2, h3, p) { text-wrap: wrap; }
   .brim-root :is(h1, h2, h3, h4) { color: inherit; }
   :focus-visible { outline: none; box-shadow: 0 0 0 3px var(--amber-ring); border-radius: 6px; }
 }
@@ -214,7 +214,7 @@ button.chip:hover { border-color: var(--amber); color: var(--amber); }
 .card .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1s var(--ease); }
 .card .card-body { padding: 18px 20px 20px; display: grid; gap: 8px; }
 .card .card-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.card .card-title { font-weight: 600; color: var(--fg-strong); line-height: 1.3; letter-spacing: -0.01em; transition: color 0.2s; }
+.card .card-title { text-wrap: balance; font-weight: 600; color: var(--fg-strong); line-height: 1.3; letter-spacing: -0.01em; transition: color 0.2s; }
 .card:hover .card-title { color: var(--amber); }
 
 .stat { display: grid; gap: 4px; align-content: start; }

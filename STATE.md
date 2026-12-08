@@ -96,3 +96,10 @@ Codex drove the branch and took its own screenshots (report: `.publication-proof
 ### Pushed and live, 8 December 2026
 
 Dan said "push it". `ledger-readability` pushed to `main` as 2c51c1e (fast-forward from af9b9c0). Live check on https://www.dandiggas.com/tech at 1440 and 390 wide: headings "Start here / All posts / Projects", 28 ledger rows, no number column, no counters, solid header. /, /about, /now, /music, /brim, a post and /feed.xml return 200. Live screenshots: `.publication-proof/ledger-readability-2026-12-08/live-*.png`. The main checkout at ~/Desktop/Projects/dandiggas-site is still on the old commit with an unsaved .gitignore edit; pull it before the next change.
+
+## 2026-12-08 14:40 · Baseline UI pass (branch `baseline-ui`, NOT pushed)
+- Ran the `baseline-ui` library skill as an audit, then fixed rows 1 to 3 that Dan approved.
+- Shipped on the branch: `text-wrap: balance` on all headings and card titles, `pretty` on paragraphs (music and Brim opted out, footer included); ledger row hover moves by transform, not padding; reading bar grows by `scaleX`; hover transitions capped at 0.2s.
+- Kept by Dan's choice: home split panel width animation, the custom easing curve, letter spacing, everything on /music.
+- Proof: 104 unit, 131 browser tests, verify drive 232/232. New test file `tests/e2e/baseline-ui.spec.ts`. Codex reviewed commit dfbeb2c: 5 findings, all fixed in the next commit.
+- Open: push `baseline-ui` to `main` needs Dan's word. Main checkout is still behind the remote.
