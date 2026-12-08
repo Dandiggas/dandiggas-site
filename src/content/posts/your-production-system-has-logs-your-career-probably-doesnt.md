@@ -5,7 +5,7 @@ preview: "Engineering work leaves traces everywhere: Jira, GitHub, Slack, incide
 readTime: "10 min read"
 theme: platforms
 stat: "career observability"
-line: "Connect the traces before review season turns you into an archaeologist."
+line: "Keep a record of your work as you go, so review season is not a dig through old tickets."
 ---
 
 ## The problem

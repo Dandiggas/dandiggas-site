@@ -5,7 +5,7 @@ preview: "Everyone is writing about managing coding agents like a team. I measur
 readTime: "8 min read"
 theme: proof
 stat: "7,785 prompts · median 11 words"
-line: "Once the data on each hop is chosen, the code is already decided."
+line: "I draw the boxes and the data that moves between them before any agent writes code."
 numbers:
   - value: "7,785"
     label: "prompts measured"

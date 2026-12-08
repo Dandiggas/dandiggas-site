@@ -5,7 +5,7 @@ preview: "A coding agent says 'done' in the same voice whether the thing works o
 readTime: "6 min read"
 theme: proof
 stat: "10 changes · 62 proofs · 67 findings"
-line: "Five kinds of proof, a second model's review, four questions, one page."
+line: "Every change my agents make now has to come with proof I can look at."
 numbers:
   - value: "10"
     label: "changes across 3 projects, week one"

@@ -5,7 +5,7 @@ preview: "An LLM judge can give you a green evaluation without proving it can re
 readTime: "3 min read"
 theme: proof
 stat: "must fail first"
-line: "A tier in the eval harness that has to fail before it is allowed to pass."
+line: "Before I trust a test for my agents, I make sure it can fail."
 ---
 
 An LLM judge can give you a green evaluation without proving that it can recognise a bad answer.

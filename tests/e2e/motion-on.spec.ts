@@ -10,14 +10,6 @@ test("a reveal below the fold is hidden until it scrolls into view", async ({ pa
   await expect.poll(() => target.evaluate((el) => getComputedStyle(el).opacity), { timeout: 4000 }).toBe("1");
 });
 
-test("a count-up ends on the final number", async ({ page }) => {
-  await page.goto("/tech");
-  const stat = page.locator(".counts [data-final]").nth(1);
-  const final = await stat.getAttribute("data-final");
-  expect(final).toBe("7,785");
-  await expect(stat).toHaveText(final!, { timeout: 4000 });
-});
-
 test("the reading progress bar grows as you scroll a post", async ({ page }) => {
   await page.goto("/posts/my-agents-say-done");
   const bar = page.locator(".progress");

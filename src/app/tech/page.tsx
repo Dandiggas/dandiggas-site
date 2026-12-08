@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
-import { getSiteStats } from "@/lib/site-stats";
 import { formatDate, readMinutes } from "@/lib/format";
 import { THEMES, themeByKey } from "@/content/themes";
 import { FEATURED } from "@/content/featured";
@@ -10,11 +9,7 @@ import { PROJECTS } from "@/content/projects";
 import { getNowFeed } from "@/content/now";
 import { Reveal } from "@/components/motion/Reveal";
 import { Words } from "@/components/motion/Words";
-import { CountUp } from "@/components/motion/CountUp";
-import { Stat } from "@/components/site/Stat";
 import { NowFeed } from "@/components/site/NowFeed";
-import { FollowRow } from "@/components/site/FollowRow";
-import { Subscribe } from "@/components/site/Subscribe";
 import { LedgerRow } from "@/components/site/LedgerRow";
 import { ThemeFilter } from "@/components/site/ThemeFilter";
 import { KeepUpBand } from "@/components/site/KeepUpBand";
@@ -30,14 +25,13 @@ const ext = (href: string) => (href.startsWith("http") ? { target: "_blank", rel
 export default function TechPage() {
   const posts = getAllPosts();
   const feed = getNowFeed(posts);
-  const stats = getSiteStats();
   const featured = FEATURED.map((f) => ({ ...f, post: getPostBySlug(f.slug)! }));
   const shotProjects = PROJECTS.filter((p) => p.featured);
   const rowProjects = PROJECTS.filter((p) => !p.featured);
 
   return (
     <div className="tech-page">
-      {/* Hero: the words, the counts, and the Now card */}
+      {/* Hero: the words and the newest thing. The full feed lives on /now. */}
       <section className="wrap tech-hero">
         <div>
           <Words text="I run AI coding agents all day and write about what happens." className="tech-h1" />
@@ -45,22 +39,14 @@ export default function TechPage() {
             I&rsquo;m a backend and AI engineer. Outside work I build tools for security, ops and music.
             Everything I write about here, I tested on my own setup first.
           </p>
-          <div className="counts rise" style={{ ["--i" as string]: 4 }}>
-            {stats.map((s) => (
-              <Stat key={s.key} value={s.value} label={s.label} />
-            ))}
-          </div>
         </div>
 
-        <aside className="now-card rise" style={{ ["--i" as string]: 2 }} aria-label="Now: what I have been doing, and how to follow">
+        <aside className="now-card rise" style={{ ["--i" as string]: 2 }} aria-label="Now: the newest thing I made">
           <div className="head">
             <p className="eyebrow"><span className="live" aria-hidden="true" />Now</p>
-            <span className="tiny mono">updated {formatDate(feed[0].date, "short")}</span>
           </div>
-          <NowFeed items={feed} limit={5} />
+          <NowFeed items={feed} limit={1} />
           <Link className="link now-all" href="/now">Everything on the Now page →</Link>
-          <FollowRow label="Follow" items={["rss", "x", "linkedin"]} />
-          <Subscribe note="One email per post." />
         </aside>
       </section>
 
@@ -82,10 +68,6 @@ export default function TechPage() {
                   </div>
                 )}
                 <div className="card-body">
-                  <div className="big">
-                    <CountUp value={f.big} />
-                    <small>{f.label}</small>
-                  </div>
                   <p className="card-title">{f.post.title}</p>
                   <p className="small">{f.post.line}</p>
                   <div className="meta">
@@ -146,13 +128,8 @@ export default function TechPage() {
                   {p.pill && <span className="pill">{p.pill}</span>}
                 </div>
                 <p className="small">{p.description}</p>
-                <div className="chips">
-                  {p.tech.map((t) => (
-                    <span key={t} className="chip">{t}</span>
-                  ))}
-                </div>
                 <div className="actions">
-                  {p.actions.map((a) => (
+                  {p.actions.slice(0, 1).map((a) => (
                     <Link key={a.label} className="link" href={a.href} {...ext(a.href)}>
                       {a.label}
                       {a.external && " ↗"}
@@ -170,10 +147,9 @@ export default function TechPage() {
                 <span className="title">{p.title}</span>
                 <span className="sub">{p.description}</span>
               </span>
-              <span className="sub">{p.tech.join(" · ")}</span>
               <span className="acts">
                 {p.pill && <span className="pill">{p.pill}</span>}
-                {p.actions.map((a) => (
+                {p.actions.slice(0, 1).map((a) => (
                   <Link key={a.label} className="link" href={a.href} {...ext(a.href)}>
                     {a.label}
                     {a.external && " ↗"}

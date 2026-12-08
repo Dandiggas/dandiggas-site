@@ -5,7 +5,7 @@ preview: "The Musician's Practice App is not public yet. This is a build note fr
 readTime: "5 min read"
 theme: music
 stat: "The Shed"
-line: "Using it like an actual musician, not a feature checklist."
+line: "I used my own practice app for real practice and wrote down what broke."
 ---
 
 The Musician's Practice App is not public yet. This is a build note from getting it ready for early testing.

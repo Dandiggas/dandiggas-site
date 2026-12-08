@@ -19,7 +19,7 @@ export const PROJECTS: Project[] = [
     pill: `Shipped · ${VERSION}`,
     shot: "/brim/app.png",
     description:
-      "Mac app that turns a stems delivery into a ready DAW session: every stem named, placed and playable, with a receipt showing what was imported and what was skipped. Signed and notarised.",
+      "A Mac app that turns a folder of stems into a ready session in your DAW.",
     tech: ["SwiftUI", "Python", "Ableton", "Logic Pro", "FL Studio", "Pro Tools"],
     actions: [
       { label: "Open Brim", href: "/brim" },
@@ -32,7 +32,7 @@ export const PROJECTS: Project[] = [
     pill: "In daily use",
     shot: "/blog/agents-show-me/changes-hq.jpg",
     description:
-      "One page that reads every change record my agents write, and shows the drawing, screenshots, clips, tests and the second model's review per card.",
+      "One page that shows every change my agents made, with the proof for each.",
     tech: ["Local-first", "JSON schema", "Excalidraw"],
     actions: [{ label: "Read write-up", href: "/posts/my-agents-say-done" }],
   },
@@ -42,7 +42,7 @@ export const PROJECTS: Project[] = [
     pill: "In daily use",
     shot: "/blog/harness-overview-light.png",
     description:
-      "The observatory over my agent harness: memory graph, skills, hooks, evals and the map of what agents can reach.",
+      "A dashboard for my agent setup: what the agents remember, which skills they have and what they can reach.",
     tech: ["Memory graph", "Evals", "Hooks"],
     actions: [
       { label: "Read write-up", href: "/posts/harness-observatory" },
@@ -55,14 +55,14 @@ export const PROJECTS: Project[] = [
     pill: "In daily use",
     shot: "/blog/allowance-hud.png",
     description:
-      "Three AI coding tools, each with its own five-hour and weekly limits, in one panel that I checked tells the truth.",
+      "One panel that shows how much of each AI coding tool's limit I have used.",
     tech: ["Python", "Desktop HUD"],
     actions: [{ label: "Read write-up", href: "/posts/tracking-my-agents-usage-limits" }],
   },
   {
     title: "ShadowScout",
     description:
-      "Autonomous compliance approval agent for shadow AI tools. Searches vendor evidence, maps it to company policy, produces scoped decisions, and monitors approved tools for drift.",
+      "An agent that checks a new AI tool against company policy before anyone adopts it.",
     tech: ["Python", "Streamlit", "Tavily", "Gemini", "ClickHouse"],
     actions: [
       { label: "Read write-up", href: "/posts/shadowscout-compliance-approval-agent" },
@@ -73,7 +73,7 @@ export const PROJECTS: Project[] = [
   {
     title: "Recruiter Risk Triage",
     description:
-      "Local-first dashboard for checking recruiter outreach across legitimacy, security risk, original JD clues, opportunity fit, and safe reply strategy.",
+      "A dashboard that checks whether a recruiter message is real and safe to answer.",
     tech: ["Python", "Agent Graph", "DNS/RDAP", "Companies House", "Local UI"],
     actions: [
       { label: "Read write-up", href: "/posts/recruiter-risk-triage" },
@@ -83,7 +83,7 @@ export const PROJECTS: Project[] = [
   {
     title: "Keyboard Manual Assistant",
     description:
-      "A grounded RAG system that answers questions about keyboard manuals using retrieved evidence, refusals, evals, and Langfuse tracing.",
+      "Ask a question about a keyboard and get the answer from its manual.",
     tech: ["FastAPI", "Qdrant", "LocalAI", "Langfuse"],
     actions: [
       { label: "Project page", href: "/tech/keyboard-manual-assistant" },
@@ -94,7 +94,7 @@ export const PROJECTS: Project[] = [
   {
     title: "The Shed",
     description:
-      "Practice app for musicians who can already play. Timer, YouTube player, metronome, tuner, sheet music, AI recommendations.",
+      "A practice app for musicians: timer, metronome, tuner and sheet music.",
     tech: ["Django", "Next.js", "PostgreSQL", "Railway"],
     actions: [{ label: "GitHub", href: "https://github.com/Dandiggas/MusiciansPracticeApp", external: true }],
   },
@@ -102,7 +102,7 @@ export const PROJECTS: Project[] = [
     title: "AI Studio Agent",
     pill: "In progress",
     description:
-      "Automated stem loading for Ableton Live. The goal: send a message from your phone and open a prepared Ableton project later.",
+      "Send a message from your phone and come back to an Ableton project with the stems loaded.",
     tech: ["Python", "MCP", "Gmail API", "Ableton"],
     actions: [{ label: "Ableton MCP repo", href: "https://github.com/Dandiggas/ableton-mcp", external: true }],
   },
@@ -110,7 +110,7 @@ export const PROJECTS: Project[] = [
     title: "Threat Intel Daily Brief",
     pill: "In progress",
     description:
-      "Automated morning email with high-signal cybersecurity threat items from trusted sources. Built for engineers and analysts.",
+      "A morning email of security threat news from sources I trust.",
     tech: ["Python", "LLM", "RSS", "SMTP"],
     actions: [],
   },

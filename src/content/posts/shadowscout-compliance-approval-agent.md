@@ -5,7 +5,7 @@ preview: "A hackathon build for shadow AI approvals: Tavily searches vendor evid
 readTime: "5 min read"
 theme: security
 stat: "hackathon build"
-line: "Vendor evidence in, scoped decision out, audit rows kept."
+line: "An agent that checks a new AI tool against company policy and records why it said yes or no."
 ---
 
 I built ShadowScout at the Multiagents Hackathon in London because the problem is obvious now: AI tools are entering companies faster than security and legal teams can review them.

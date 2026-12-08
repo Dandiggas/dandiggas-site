@@ -5,7 +5,7 @@ preview: "I had memory, budgets, and guardrails, and I was still the one pressin
 readTime: "9 min read"
 theme: memory
 stat: "1 timer · 1 snapshot"
-line: "From harness to loop: one timer, one snapshot file."
+line: "How I got one part of my agent to run on a timer without me."
 ---
 
 Two posts ago I [built a memory layer](https://tech.dandiggas.com/posts/ai-agent-memory-layer) for my AI coding assistant. Last post I [put that memory on a budget](https://tech.dandiggas.com/posts/ai-agent-context-budget) when it got fat and started eating the window it was meant to protect.

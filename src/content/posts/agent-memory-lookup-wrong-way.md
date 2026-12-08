@@ -5,7 +5,7 @@ preview: "My agent's memory had a write path and no read path. The check I neede
 readTime: "9 min read"
 theme: memory
 stat: "write path, no read path"
-line: "An ordering bug wearing the costume of a missing feature."
+line: "What looked like a missing feature was a bug in the lookup order."
 ---
 
 An agent I work with was filing notes about a repository I'd asked it to look at. Before writing anything, it searched my notes for the repo's name, a rule I'd added months ago so it would update existing notes instead of piling up duplicates.

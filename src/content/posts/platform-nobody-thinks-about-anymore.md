@@ -5,7 +5,7 @@ preview: "Platform engineering only becomes visible when it breaks. This is the 
 readTime: "12 min read"
 theme: platforms
 stat: "longest read"
-line: "Reusable testing, compliance and production gating for many services."
+line: "The shared testing and release checks that many services rely on and nobody notices."
 ---
 
 There is a category of engineering work that only becomes visible when it breaks.

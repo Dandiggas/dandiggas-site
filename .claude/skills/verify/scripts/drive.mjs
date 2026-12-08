@@ -185,10 +185,10 @@ const FEATURES = {
 
   async follow() {
     for (const w of [1440, 390]) {
-      // 1. The Now card on /tech: RSS, X, LinkedIn pills.
+      // 1. The Keep up band on /tech: RSS, X, LinkedIn pills.
       let { ctx, page, outside } = await open(w, "motion");
       await page.goto(BASE + "/tech", { waitUntil: "networkidle" });
-      const card = page.locator(".now-card");
+      const card = page.locator(".keep");
       const pill = (label) => card.locator("a.follow-a", { hasText: label });
       check("follow", `now card RSS -> /feed.xml @${w}`, (await pill("RSS").getAttribute("href")) === "/feed.xml");
       check("follow", `now card X label is @Dandiggastech @${w}`, ((await pill("@Dandiggastech").textContent()) || "").includes("@Dandiggastech"));
@@ -266,7 +266,7 @@ const FEATURES = {
     for (const w of [1440, 390]) {
       for (const m of ["motion", "reduce"]) {
         const { ctx, page, outside } = await open(w, m);
-        for (const [route, where, sel] of [["/tech", "tech", ".now-card .subscribe"], [POST, "post", ".keep-box .subscribe"], ["/now", "now", ".subscribe"]]) {
+        for (const [route, where, sel] of [["/tech", "tech", ".keep .subscribe"], [POST, "post", ".keep-box .subscribe"], ["/now", "now", ".subscribe"]]) {
           await page.goto(BASE + route, { waitUntil: "networkidle" });
           const box = page.locator(sel).last();
           check("email", `${where}: form is coming-soon @${w}/${m}`, (await box.getAttribute("data-state")) === "coming-soon");

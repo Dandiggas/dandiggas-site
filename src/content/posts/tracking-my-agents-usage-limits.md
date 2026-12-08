@@ -5,7 +5,7 @@ preview: "I run three AI coding tools, each with its own five-hour and weekly li
 readTime: "6 min read"
 theme: guardrails
 stat: "3 tools · 1 panel"
-line: "Three tools, three different answers, one panel that tells the truth."
+line: "Three AI coding tools each count usage differently, so I built one panel for all of them."
 ---
 
 I run three AI coding tools: Claude Code, Codex and Antigravity. Each plan has limits on how much you can use in a five-hour stretch and how much in a week. Hit one halfway through a job and that tool stops until it resets.

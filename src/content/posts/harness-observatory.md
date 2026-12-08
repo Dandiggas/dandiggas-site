@@ -5,7 +5,7 @@ preview: "Nine skills, seven hooks, 135 memory files, crons — all buried in do
 readTime: "10 min read"
 theme: memory
 stat: "9 skills · 7 hooks · 135 memory files"
-line: "Memory graph, in-place editing, skill changelogs, hook config, an evals screen."
+line: "A dashboard that shows what my agent setup remembers, runs and checks."
 ---
 
 My harness — the memory files, the skills, the hooks, the crons, the enforcement scripts wrapped around my AI agent — has quietly become a real system. Nine self-authored skills. Seven hooks across five lifecycle events. 135 memory files. An unattended triage loop.
