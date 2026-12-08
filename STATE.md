@@ -80,3 +80,7 @@ Dan: "it's now a paid thing, take all the free stuff off". /brim now shows "Buy 
 - /brim: two download buttons (Apple silicon, Intel) through /brim/get, a counted pass-through, to public/brim/download/Brim-0.1.12-*.dmg. No price, buy or trial text.
 - /brim/buy and /brim/trial redirect (307) to /brim, so older apps' licence screen links land on the free download. checkout.ts, buy and trial pages removed.
 - Checked on a local next start: links, redirects, pass-through target. Not deployed: the 0.1.12 installers are not in public/ yet.
+
+## Tech ledger reads like a blog index, 8 December 2026 (branch ledger-readability, NOT pushed)
+
+Dan on /tech#ledger: words cut off, and too much information for a blog. Each ledger row now carries the date, the title with one line, and the read time. Removed from the ledger: the amber number column (`post.stat`, still in each post's frontmatter and on the Start here cards), the per-theme post count, and the explainer sentence under the heading. The title column went from 344px to 600px+ at 1440 wide, so 20+ of 28 titles sit on one line. The header is 96% solid (was 82%), so text under it no longer shows as half words. `/tech#ledger` lands with the heading 32px clear of the header. Regression test: tests/e2e/ledger-readability.spec.ts (failed on the old page, passes now). Proof: `.publication-proof/ledger-readability-2026-12-08/` in the main checkout (before and after, desktop and phone). Next: Dan reads the screenshots, then merge and push to deploy.
