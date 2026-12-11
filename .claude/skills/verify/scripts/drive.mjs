@@ -107,6 +107,14 @@ async function fullPageJourney(feature, route, file, asserts) {
       const hidden = await hiddenAtLoad(page);
       check(feature, `reduce motion: nothing invisible at load @${w}`, hidden.length === 0, hidden.join(" | "));
     }
+    if (["home","tech","about"].includes(feature)) {
+      const photo = page.locator(".press-photo");
+      const first = await photo.getAttribute("src");
+      await page.getByRole("button",{name:"Next photograph"}).click();
+      check(feature,"next photo",first !== await photo.getAttribute("src"));
+      await page.getByRole("button",{name:"Previous photograph"}).click();
+      check(feature,"previous photo",first === await photo.getAttribute("src"));
+    }
     await asserts(page, w, m);
     await settle(page, m);
     const broken = await page.evaluate(() =>
@@ -125,26 +133,45 @@ const FEATURES = {
       check("home", "title names the site", /Dan Diggas/.test(await page.title()), await page.title());
       check("home", "now strip has 3 links", (await page.locator(".now-strip a.cell").count()) === 3);
       check("home", "meet section has 3 cards", (await page.locator(".meet .card").count()) === 3);
-      const bar = await page.getByTestId("seam-bar").isVisible();
-      check("home", `seam bar ${w < 1000 ? "shown" : "hidden"} @${w}`, w < 1000 ? bar : !bar);
-      check("home", `two glass links in the split @${w}`, (await page.locator(".split-panels a[data-glass-host]").count()) === 2);
+      check("home", "Press masthead and stamp", await page.locator(".press-stamp").isVisible());
     });
-    // The split panels: press the glass button, then press the photo.
-    for (const [w, m] of MODES) {
-      const { ctx, page } = await open(w, m);
-      await page.goto(BASE + "/", { waitUntil: "networkidle" });
-      const button = page.getByRole("link", { name: "Enter the tech", exact: true });
-      if (w >= 1000) await button.hover();
-      await page.waitForTimeout(800);
-      await shot(page.locator(".split-panel").first(), `home-split-tech-${w}-${m}.png`);
-      await button.click();
-      await page.waitForURL("**/tech").catch(() => {});
-      check("home", `glass button opens /tech @${w}/${m}`, new URL(page.url()).pathname === "/tech", page.url());
-      await page.goto(BASE + "/", { waitUntil: "networkidle" });
-      const panel = await page.locator(".split-panel").nth(1).boundingBox();
-      await page.mouse.click(panel.x + panel.width - 30, panel.y + 40);
-      await page.waitForURL("**/music").catch(() => {});
-      check("home", `photo click opens /music @${w}/${m}`, new URL(page.url()).pathname === "/music", page.url());
+    for (const [w,m] of MODES) {
+      const {ctx,page} = await open(w,m);
+      for (const section of ["tech","music"]) {
+        await page.goto(BASE + "/", {waitUntil:"networkidle"});
+        await page.getByRole("link",{name:"Explore "+section,exact:true}).click();
+        await page.waitForURL("**/"+section);
+        check("home", "opens "+section, new URL(page.url()).pathname === "/"+section);
+      }
+      await ctx.close();
+    }
+  },
+
+  async music() {
+    for (const w of [1440,390]) {
+      const {ctx,page} = await open(w,"reduce");
+      await page.goto(BASE+"/music",{waitUntil:"networkidle"});
+      await shot(page,"music-cover-"+w+".png");
+      for (const id of ["releases","credits","live","bookings"]) {
+        await page.locator('.press-index a[href="#'+id+'"]').click();
+        await page.waitForURL("**/music#"+id);
+        check("music",id+" in view",await page.locator("#"+id).evaluate(el=>el.getBoundingClientRect().top<innerHeight));
+      }
+      check("music","30 credits",await page.locator("#credits a").count()===30);
+      check("music","five releases",await page.locator("#releases a").count()===5);
+      const players=page.locator("#live button");
+      const n=await players.count();
+      check("music","15 players",n===15);
+      for (let i=0;i<n;i++) {
+        await page.locator("#live .aspect-video").nth(i).locator("button").click();
+        check("music","one player after selecting "+i,await page.locator("#live iframe").count()===1);
+      }
+      const photos=page.locator('button[aria-label^="Expand "]');
+      check("music","gallery present",await photos.count()>0);
+      for(const photo of await photos.all()){
+        await photo.click();
+        await page.getByRole("button",{name:"Close expanded photo"}).click();
+      }
       await ctx.close();
     }
   },
@@ -177,6 +204,11 @@ const FEATURES = {
       await page.locator("#ledger").scrollIntoViewIfNeeded();
       await page.waitForTimeout(900);
       await shot(page.locator("#ledger"), `tech-ledger-proof-filter-${w}-motion.png`);
+      const search=page.getByRole("searchbox");
+      await search.fill("no-such-article-xyz");
+      check("tech","empty search",await page.locator("#ledger a.ledger-row:visible").count()===0);
+      await page.getByRole("button",{name:"Reset",exact:true}).click();
+      check("tech","reset search",await page.locator("#ledger a.ledger-row:visible").count()===28);
       await ctx.close();
     }
   },

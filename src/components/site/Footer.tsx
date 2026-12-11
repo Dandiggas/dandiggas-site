@@ -54,7 +54,6 @@ export function Footer() {
       <div className="bottom">
         <div className="wrap">
           <span>© {new Date().getFullYear()} Dan Diggas</span>
-          <span>Keys open doors</span>
         </div>
       </div>
     </footer>

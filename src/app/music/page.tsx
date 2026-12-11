@@ -1,6 +1,6 @@
+import { Cover, Arrow } from "@/components/press/Cover";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { MusicHero } from "@/components/music/MusicHero";
 import { ArtistMarquee } from "@/components/music/ArtistMarquee";
 import { LiveVideos } from "@/components/music/LiveVideos";
 import { PhotoGallery } from "@/components/music/PhotoGallery";
@@ -8,7 +8,7 @@ import { Releases } from "@/components/music/Releases";
 import { Credits } from "@/components/music/Credits";
 import { ContactCTA } from "@/components/music/ContactCTA";
 import { Reveal } from "@/components/music/Reveal";
-import { instruments, releases } from "@/lib/music";
+import { instruments, releases, credits, gigs } from "@/lib/music";
 
 export const metadata: Metadata = {
   title: "Music — Dan Diggas",
@@ -25,8 +25,36 @@ export const metadata: Metadata = {
 
 export default function MusicPage() {
   return (
-    <div className="bg-music-bg text-music-fg">
-      <MusicHero />
+    <div className="bg-music-bg text-music-fg edition">
+      <Cover section="Music">
+        <h2>In the studio.<br/>On stage.</h2>
+        <p>Records with Mahalia and Central Cee. Live keys for Little Simz, Cleo Sol and more.</p>
+        <a href="#records">Browse the records <Arrow/></a>
+        <a href="#live">Watch live sets <Arrow/></a>
+      </Cover>
+      <nav className="press-index" id="records" aria-label="Music catalogue">
+        <a href="#releases">Releases · {releases.length}</a>
+        <a href="#credits">Credits · {credits.length}</a>
+        <a href="#live">Live sets · {gigs.length}</a>
+        <a href="#bookings">Bookings</a>
+      </nav>
+
+      {/* Records (renders only when releases are added) */}
+      {releases.length > 0 && (
+        <section id="releases" className="mx-auto max-w-6xl px-6 pb-20 sm:pb-28">
+          <Reveal>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              Releases
+            </h2>
+            <p className="mt-3 max-w-xl text-music-muted">
+              Tracks and EPs I&rsquo;m credited on. Tap through to listen.
+            </p>
+          </Reveal>
+          <div className="mt-10">
+            <Releases />
+          </div>
+        </section>
+      )}
 
       {/* Bio */}
       <section className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
@@ -129,23 +157,6 @@ export default function MusicPage() {
           <PhotoGallery />
         </div>
       </section>
-
-      {/* Records (renders only when releases are added) */}
-      {releases.length > 0 && (
-        <section className="mx-auto max-w-6xl px-6 pb-20 sm:pb-28">
-          <Reveal>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Records
-            </h2>
-            <p className="mt-3 max-w-xl text-music-muted">
-              Tracks and EPs I&rsquo;m credited on. Tap through to listen.
-            </p>
-          </Reveal>
-          <div className="mt-10">
-            <Releases />
-          </div>
-        </section>
-      )}
 
       {/* Bookings */}
       <section id="bookings" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-24">

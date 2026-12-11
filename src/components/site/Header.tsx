@@ -26,6 +26,16 @@ export function isActive(href: string, pathname: string) {
 
 export function Header() {
   const pathname = usePathname();
+  const press = ["/", "/music", "/tech", "/about"].includes(pathname);
+  const [clock, setClock] = useState("");
+  useEffect(() => {
+    if (!press) return;
+    const london = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
+    const update = () => setClock(london.format(new Date()));
+    update();
+    const timer = window.setInterval(update, 10000);
+    return () => window.clearInterval(timer);
+  }, [press]);
   const [open, setOpen] = useState(false);
 
   // The mobile menu belongs to phone widths only. When the window grows past
@@ -42,19 +52,23 @@ export function Header() {
   }, []);
 
   return (
-    <header className="site-header">
+    <header className={press ? "site-header press-header" : "site-header"}>
       <div className="wrap bar">
-        <Link href="/" className="brand">
-          Dan Diggas <span className="tag">Engineer · Musician</span>
+        <Link href="/" className="brand" aria-label="Dan Diggas" onClick={() => setOpen(false)}>
+          {press ? (
+            <img src="/press/dd.svg" width="62" height="34" alt="Dan Diggas"/>
+          ) : <>Dan Diggas <span className="tag">Engineer · Musician</span></>}
         </Link>
 
         <nav className="nav" aria-label="Main">
+          {press && <Link href="/" className="nav-link" aria-current={pathname === "/" ? "page" : undefined}>Home</Link>}
           {navItems.map((item) => {
             const active = isActive(item.href, pathname);
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => setOpen(false)}
                 className={`nav-link${active ? " active" : ""}`}
                 aria-current={active ? "page" : undefined}
               >
@@ -63,6 +77,7 @@ export function Header() {
             );
           })}
 
+          {press && <span className="press-time">London, UK <time>{clock}</time></span>}
           <ThemeToggle />
 
           <button
@@ -79,6 +94,7 @@ export function Header() {
 
       {open && (
         <nav className="mobile-nav" aria-label="Mobile">
+          {press && <Link href="/" onClick={() => setOpen(false)}>Home</Link>}
           {navItems.map((item) => (
             <Link
               key={item.href}

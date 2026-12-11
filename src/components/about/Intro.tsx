@@ -27,7 +27,7 @@ export function Intro() {
         </Tilt>
       </div>
       <div>
-        <h1 className="rise" style={rise(2)}>Daniel Adekugbe</h1>
+        <h2 className="rise h2" style={rise(2)}>In the studio and at the desk</h2>
         <p className="lead rise" style={rise(3)}>
           Dan Diggas to most people. Producer, songwriter and multi-instrumentalist, and a backend and AI engineer. London.
         </p>

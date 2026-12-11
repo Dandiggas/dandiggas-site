@@ -83,3 +83,7 @@ It kills only the launcher pid in `.agent/verify-run/server.pid` and its childre
 - The banned-word rule: the employer word checked by `tests/unit/banned-word.test.ts` must never appear in copy, comments, file names, logs or fixtures. Build it from pieces if a check needs it.
 - `npm run proof` (`scripts/proof-shots.mjs`) is the older proof script. It writes to `.agent/proof/` and needs both e2e servers on 3456 and 3457. This skill does not use it.
 - A full-page screenshot taken without scrolling shows lazy images (`loading="lazy"`) as empty boxes. That is the capture, not the site. The driver scrolls before every full-page shot for this reason.
+
+## The Press
+Include the music journey. Run the home, tech, about and music checks after changes to the shared cover.
+See features/home.md. The main site uses a white default. The reader can switch to dark mode.

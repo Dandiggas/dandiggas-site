@@ -1,10 +1,11 @@
 import { test, expect } from "@playwright/test";
 
-test("header tag line shows at desktop, hides at mobile", async ({ page }, info) => {
+test("Press header shows the home mark and London time on wide screens", async ({page},info)=>{
   await page.goto("/tech");
-  const tag = page.locator(".site-header .brand .tag");
-  if (info.project.name === "mobile") await expect(tag).toBeHidden();
-  else await expect(tag).toHaveText("Engineer · Musician");
+  await expect(page.locator(".press-header .brand img")).toBeVisible();
+  const time=page.locator(".press-time");
+  if(info.project.name==="mobile") await expect(time).toBeHidden();
+  else await expect(time).toContainText(/London, UK .*\d\d:\d\d/);
 });
 
 test("footer has five columns and the bottom line", async ({ page }) => {
@@ -12,7 +13,7 @@ test("footer has five columns and the bottom line", async ({ page }) => {
   const footer = page.locator("footer.site-footer");
   await expect(footer.locator("h4")).toHaveText(["Tech", "Music", "Follow", "Elsewhere"]);
   await expect(footer.locator(".cols > div")).toHaveCount(5);
-  await expect(footer).toContainText("Keys open doors");
+  await expect(footer).not.toContainText("Keys open doors");
   await expect(footer).toContainText("Producer, keys player and engineer.");
 });
 
@@ -39,15 +40,10 @@ test("music anchors exist for the footer links", async ({ page }) => {
   await expect(page.locator("#download")).toHaveCount(1);
 });
 
-// Regression: an unlayered `h1, h2, h3 { color }` rule beat Tailwind's
-// text-white, so the headings on the dark photos went dark.
-test("headings on dark photos stay white (home split, music hero)", async ({ page }) => {
-  await page.goto("/");
-  for (const name of ["Engineer", "Musician"]) {
-    const c = await page.getByRole("heading", { name, exact: true }).evaluate((el) => getComputedStyle(el).color);
-    expect(c, name).toBe("rgb(255, 255, 255)");
+test("ink on paper for the new front page and music cover",async ({page})=>{
+  for(const path of ["/","/music"]){
+    await page.goto(path);
+    const colour=await page.locator(".press-cover h1").evaluate(el=>getComputedStyle(el).color);
+    expect(colour).toBe("rgb(22, 23, 25)");
   }
-  await page.goto("/music");
-  const h1 = await page.locator("main h1").first().evaluate((el) => getComputedStyle(el).color);
-  expect(h1).toBe("rgb(255, 255, 255)");
 });

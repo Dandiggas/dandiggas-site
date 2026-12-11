@@ -48,3 +48,5 @@ public/brim/*.dmg
 
 # the env example is safe to commit (no secrets, see the file)
 !.env.example
+
+/.agent/

@@ -1,3 +1,4 @@
+import { Cover, Arrow } from "@/components/press/Cover";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Intro } from "@/components/about/Intro";
@@ -11,7 +12,13 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="wrap about-page">
+    <div className="edition">
+      <Cover section="About">
+        <h2>Daniel Adekugbe</h2>
+        <p>From playing keys for Cleo Sol to building tools for musicians. Two sides of my life in London.</p>
+        <a href="#story">More about me <Arrow/></a>
+      </Cover>
+      <div className="wrap about-page" id="story">
       <Intro />
       <Tracks />
       <div className="elsewhere">
@@ -22,6 +29,7 @@ export default function AboutPage() {
           <Link className="btn ghost" href="/tech">Explore the tech →</Link>
           <Link className="btn" href="/music">See the music →</Link>
         </div>
+      </div>
       </div>
     </div>
   );

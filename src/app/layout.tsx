@@ -6,6 +6,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FEED_ALTERNATES } from "@/lib/links";
 import "./globals.css";
+import "./press.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

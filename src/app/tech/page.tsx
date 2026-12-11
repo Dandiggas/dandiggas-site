@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Cover, Arrow } from "@/components/press/Cover";
 import type { Metadata } from "next";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import { formatDate, readMinutes } from "@/lib/format";
@@ -8,7 +9,6 @@ import { FEATURED } from "@/content/featured";
 import { PROJECTS } from "@/content/projects";
 import { getNowFeed } from "@/content/now";
 import { Reveal } from "@/components/motion/Reveal";
-import { Words } from "@/components/motion/Words";
 import { NowFeed } from "@/components/site/NowFeed";
 import { LedgerRow } from "@/components/site/LedgerRow";
 import { ThemeFilter } from "@/components/site/ThemeFilter";
@@ -30,11 +30,17 @@ export default function TechPage() {
   const rowProjects = PROJECTS.filter((p) => !p.featured);
 
   return (
-    <div className="tech-page">
+    <div className="tech-page edition">
+      <Cover section="Tech">
+        <h2>{posts[0].title}</h2>
+        <p>{posts[0].line}</p>
+        <Link href={`/posts/${posts[0].slug}`}>Read the story <Arrow/></Link>
+        <a href="#ledger">Browse posts <Arrow/></a>
+      </Cover>
       {/* Hero: the words and the newest thing. The full feed lives on /now. */}
       <section className="wrap tech-hero">
         <div>
-          <Words text="I run AI coding agents all day and write about what happens." className="tech-h1" />
+          <h2 className="tech-h1">I run AI coding agents all day and write about what happens.</h2>
           <p className="lead rise" style={{ ["--i" as string]: 3 }}>
             I&rsquo;m a backend and AI engineer. Outside work I build tools for security, ops and music.
             Everything I write about here, I tested on my own setup first.

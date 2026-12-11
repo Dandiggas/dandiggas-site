@@ -30,3 +30,5 @@ Preconditions:
 
 - A new post changes the counts (28 rows, 28 feed items). Update this file and the driver together.
 - Theme labels are sticky at desktop only.
+
+Search for a title after selecting a topic. Reset the filter. Check that all 28 posts return.
