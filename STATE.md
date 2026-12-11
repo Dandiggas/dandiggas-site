@@ -103,3 +103,12 @@ Dan said "push it". `ledger-readability` pushed to `main` as 2c51c1e (fast-forwa
 - Kept by Dan's choice: home split panel width animation, the custom easing curve, letter spacing, everything on /music.
 - Proof: 104 unit, 131 browser tests, verify drive 232/232. New test file `tests/e2e/baseline-ui.spec.ts`. Codex reviewed commit dfbeb2c: 5 findings, all fixed in the next commit.
 - Open: push `baseline-ui` to `main` needs Dan's word. Main checkout is still behind the remote.
+
+## 2026-12-11 01:30 · Liquid Glass buttons on the home split (branch `feat/liquid-glass`, NOT pushed)
+- Dan sent an X post about Liquid Glass UI (liquidglass.onemorethink.dev, MIT, github.com/bilalgursen/liquid-glass) and said "I want this used on my website". He was away, so the agent chose where.
+- Shipped on the branch (commit 4f4e342): "Enter the tech" and "Enter the music" on the home page are now glass buttons (`GlassButton`, clear glass over the photos). The whole photo still clicks through. Nothing else on the site changed.
+- Files copied as they are into `src/components/liquid-glass/` (4 files, about 300 KB of source; do not edit them). New packages, pinned: `@ui-sdk/core` and `@ui-sdk/react` 0.1.0-beta.13 (shadcn, vercel-labs). `tsconfig.json` target went ES2017 to ES2018 because the library uses a newer regex flag.
+- Without WebGL2 the button is a plain dark pill (forced with `!` classes, because the library's own fallback is a light pill).
+- Proof: 104 unit, 133 browser tests (1 new: `home.spec.ts` "each split panel has one glass link"), verify drive 244/244 with a new home journey. Screenshots: `.publication-proof/liquid-glass-2026-12-11/`.
+- Not done: no clip (the hidden-browser recording did not show the hover clearly), no second-model review, no look on a real phone or real GPU (all shots used software WebGL).
+- Open: Dan looks at it (`npm run dev`, hover and hold the buttons), then says push or drop. Other places it could go: the amber "Watch live sets" button on /music, the theme chips on /tech. To drop it: delete the branch.
