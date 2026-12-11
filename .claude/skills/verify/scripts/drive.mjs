@@ -127,7 +127,26 @@ const FEATURES = {
       check("home", "meet section has 3 cards", (await page.locator(".meet .card").count()) === 3);
       const bar = await page.getByTestId("seam-bar").isVisible();
       check("home", `seam bar ${w < 1000 ? "shown" : "hidden"} @${w}`, w < 1000 ? bar : !bar);
+      check("home", `two glass links in the split @${w}`, (await page.locator(".split-panels a[data-glass-host]").count()) === 2);
     });
+    // The split panels: press the glass button, then press the photo.
+    for (const [w, m] of MODES) {
+      const { ctx, page } = await open(w, m);
+      await page.goto(BASE + "/", { waitUntil: "networkidle" });
+      const button = page.getByRole("link", { name: "Enter the tech", exact: true });
+      if (w >= 1000) await button.hover();
+      await page.waitForTimeout(800);
+      await shot(page.locator(".split-panel").first(), `home-split-tech-${w}-${m}.png`);
+      await button.click();
+      await page.waitForURL("**/tech").catch(() => {});
+      check("home", `glass button opens /tech @${w}/${m}`, new URL(page.url()).pathname === "/tech", page.url());
+      await page.goto(BASE + "/", { waitUntil: "networkidle" });
+      const panel = await page.locator(".split-panel").nth(1).boundingBox();
+      await page.mouse.click(panel.x + panel.width - 30, panel.y + 40);
+      await page.waitForURL("**/music").catch(() => {});
+      check("home", `photo click opens /music @${w}/${m}`, new URL(page.url()).pathname === "/music", page.url());
+      await ctx.close();
+    }
   },
 
   async about() {

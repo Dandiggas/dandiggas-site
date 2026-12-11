@@ -2,12 +2,18 @@ import Link from "next/link";
 import Image from "next/image";
 import { Code, MusicNotes, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { SeamBar } from "@/components/home/SeamBar";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 
 const stagger = (i: number) =>
   ({ ["--stagger" as string]: i } as React.CSSProperties);
 
-const arrowMotion =
-  "transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0";
+// The text block sits above the whole-panel link (z-20 over z-10) and lets
+// clicks fall through. Only the glass button takes the pointer, so the glass
+// can react. It is the link that keyboards and screen readers use.
+// The colour classes are the look before the glass draws, and the look for
+// good on a browser with no WebGL2. The photos are dark in both themes, so
+// the "!" makes these win over the light-theme colours the library sets.
+const glassButton = "pointer-events-auto mt-8 border-white/15! bg-white/10! text-white!";
 
 export function SplitLanding() {
   return (
@@ -26,12 +32,14 @@ export function SplitLanding() {
           className="drift object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/40 md:bg-gradient-to-l md:from-black/45 md:via-black/45 md:to-black/80" />
+        {/* A click anywhere on the photo. Hidden from keyboards: the glass button below is the named link. */}
         <Link
           href="/tech"
-          aria-label="Enter the tech"
+          aria-hidden
+          tabIndex={-1}
           className="absolute inset-0 z-10"
         />
-        <div className="pointer-events-none relative z-0 mx-auto w-full max-w-xl px-8 py-16 md:px-14">
+        <div className="pointer-events-none relative z-20 mx-auto w-full max-w-xl px-8 py-16 md:px-14">
           <Code weight="duotone" size={40} className="text-amber-400" />
           <h2 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl">
             Engineer
@@ -40,10 +48,9 @@ export function SplitLanding() {
             Backend and AI engineer. I write about running AI coding agents,
             and I build tools for security, ops and music.
           </p>
-          <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-amber-300">
-            Enter the tech
-            <ArrowRight weight="bold" className={arrowMotion} />
-          </span>
+          <GlassButton asChild size="lg" tint={0.2} icon={<ArrowRight weight="bold" />} className={glassButton}>
+            <Link href="/tech">Enter the tech</Link>
+          </GlassButton>
         </div>
       </section>
 
@@ -64,12 +71,14 @@ export function SplitLanding() {
           className="drift object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/40 md:bg-gradient-to-r md:from-black/50 md:via-black/40 md:to-black/75" />
+        {/* A click anywhere on the photo. Hidden from keyboards: the glass button below is the named link. */}
         <Link
           href="/music"
-          aria-label="Enter the music"
+          aria-hidden
+          tabIndex={-1}
           className="absolute inset-0 z-10"
         />
-        <div className="pointer-events-none relative z-0 mx-auto w-full max-w-xl px-8 py-16 md:px-14">
+        <div className="pointer-events-none relative z-20 mx-auto w-full max-w-xl px-8 py-16 md:px-14">
           <MusicNotes weight="duotone" size={40} className="text-amber-300" />
           <h2 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl">
             Musician
@@ -78,10 +87,9 @@ export function SplitLanding() {
             Producer, songwriter and multi-instrumentalist. Records with
             Mahalia and Central Cee, live for Little Simz, Cleo Sol, and more.
           </p>
-          <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-amber-300">
-            Enter the music
-            <ArrowRight weight="bold" className={arrowMotion} />
-          </span>
+          <GlassButton asChild size="lg" tint={0.2} icon={<ArrowRight weight="bold" />} className={glassButton}>
+            <Link href="/music">Enter the music</Link>
+          </GlassButton>
         </div>
       </section>
 
