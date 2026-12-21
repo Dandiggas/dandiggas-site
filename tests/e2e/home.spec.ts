@@ -18,6 +18,8 @@ for (const path of ["/","/music","/tech","/about"]) {
   test("cover photo and keyboard controls on "+path, async ({page})=>{
     await page.goto(path);
     await expect(page.locator("main h1")).toHaveCount(1);
+    if (path === "/music") await page.getByRole("button",{name:"Show photographs"}).click();
+    if (path === "/tech" || path === "/about") await expect(page.locator("figure figcaption span")).toHaveCSS("font-size","13px");
     const photo=page.locator(".press-photo");
     const next=page.getByRole("button",{name:"Next photograph"});
     const src=await photo.getAttribute("src");

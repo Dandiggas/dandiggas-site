@@ -8,3 +8,11 @@ Run the home, tech, music and about journeys. Use both photo arrows. Check the p
 Search across all topics. Reset the search. Open a post. Try the records, credits, shows and stage photos.
 ## Gotchas
 Block external player requests. Check the player address and the controls without starting a stream.
+
+## Film, records and Karma
+Run node .claude/skills/verify/scripts/picks.mjs against the running site.
+Check the silent intro starts, returns to the photograph, replays and skips.
+On Music, watch Aura change to Lil Bro. Pause, step through seven covers and open each Spotify link.
+Switch to photographs and back. Follow Karma to both services. Return to On record.
+Check reduced motion and phone widths. Save separate shots for the film, records and Karma.
+Open photographs after the return. Use Browse On record again. Verify the record and the full Music heading appear below the menu.

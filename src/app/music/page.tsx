@@ -1,3 +1,4 @@
+import { Karma } from "@/components/press/Karma";
 import { Cover, Arrow } from "@/components/press/Cover";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -33,11 +34,13 @@ export default function MusicPage() {
         <a href="#live">Watch live sets <Arrow/></a>
       </Cover>
       <nav className="press-index" id="records" aria-label="Music catalogue">
+        <a href="#karma">Karma</a>
         <a href="#releases">Releases · {releases.length}</a>
         <a href="#credits">Credits · {credits.length}</a>
         <a href="#live">Live sets · {gigs.length}</a>
         <a href="#bookings">Bookings</a>
       </nav>
+      <Karma />
 
       {/* Records (renders only when releases are added) */}
       {releases.length > 0 && (

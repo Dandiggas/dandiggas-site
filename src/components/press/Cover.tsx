@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import styles from "./Picks.module.css";
+import { OnRecord } from "./OnRecord";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const photos = [
   ["/music/hero-crowd.jpg", "Behind the keys", "Dan facing a festival crowd from his keyboard"],
@@ -32,9 +34,52 @@ export function Cover({ section, children }: { section: typeof sections[number];
   const number = sections.indexOf(section);
   const [slide, setSlide] = useState(number);
   const [src, caption, alt] = photos[slide];
-  const move = (step: number) => setSlide(i => (i + step + photos.length) % photos.length);
+  const [records, setRecords] = useState(section === "Music");
+  const [playing, setPlaying] = useState(false);
+  const switchButton = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
+  function switchView() {
+    if (records && location.hash === "#on-record") {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+    restoreFocus.current = true;
+    setRecords(!records);
+  }
+  useEffect(() => {
+    if (restoreFocus.current) switchButton.current?.focus({ preventScroll: true });
+    restoreFocus.current = false;
+  }, [records]);
+  const film = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (section === "Music") {
+      const onHash = () => { if (location.hash === "#on-record") setRecords(true); };
+      window.addEventListener("hashchange", onHash);
+      return () => window.removeEventListener("hashchange", onHash);
+    }
+    const video = film.current;
+    if (!video) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const stop = () => video.pause();
+    if (!motion.matches) video.play().catch(() => setPlaying(false));
+    motion.addEventListener("change", stop);
+    return () => motion.removeEventListener("change", stop);
+  }, [section]);
+  function move(step: number) {
+    film.current?.pause();
+    setSlide(i => (i + step + photos.length) % photos.length);
+  }
+  function toggleIntro() {
+    const video = film.current;
+    if (!video) return;
+    if (playing) video.pause();
+    else {
+      setSlide(0);
+      video.currentTime = 0;
+      video.play().catch(() => setPlaying(false));
+    }
+  }
   return (
-    <section className="press-cover" data-section={section}>
+    <section id={section === "Music" ? "on-record" : undefined} className="press-cover" data-section={section} style={section === "Music" ? {scrollMarginTop:96} : undefined}>
       {section === "Home" ? (
         <h1 aria-label="Dan Diggas">
           <svg viewBox="0 0 1300 198" aria-hidden="true" preserveAspectRatio="none">
@@ -45,18 +90,26 @@ export function Cover({ section, children }: { section: typeof sections[number];
         <div className="press-folio"><h1>{section}</h1><span>Dan Diggas<br/>Section 0{number}</span></div>
       )}
       <div className="press-spread">
-        <figure onKeyDown={event => {
+        {records ? <OnRecord showPhotos={switchView} switchButton={switchButton} /> : <figure onKeyDown={event => {
           if (event.key === "ArrowLeft") move(-1);
           if (event.key === "ArrowRight") move(1);
         }}>
           <Image width={1600} height={1000} sizes="(max-width:760px) 90vw, 56vw" loading="eager" className="press-photo" src={src} alt={alt} fetchPriority="high"/>
-          {section === "Home" && <Stamp/>}
-          <figcaption>
-            <span aria-live="polite" aria-atomic="true">0{slide+1} / 04 &nbsp; {caption}</span>
+          {section === "Home" && <>
+            <video ref={film} className={styles.film} data-playing={playing} playsInline muted preload="none"
+              aria-label="A finger plays a piano key, then releases a computer spacebar."
+              src="/press/two-keyboards.mp4" onPlaying={() => setPlaying(true)}
+              onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setPlaying(false)}/>
+            <Stamp/>
+          </>}
+          <figcaption className={section === "Home" || section === "Music" ? styles.photoCaption : undefined}>
+            <span aria-live="polite" aria-atomic="true">{playing ? "Two keyboards" : <>0{slide+1} / 04 &nbsp; {caption}</>}</span>
             <button type="button" aria-label="Previous photograph" onClick={()=>move(-1)}><Arrow/></button>
             <button type="button" aria-label="Next photograph" onClick={()=>move(1)}><Arrow/></button>
+            {section === "Home" && <button type="button" className={styles.extra} onClick={toggleIntro}>{playing ? "Skip intro" : "Replay intro"}</button>}
+            {section === "Music" && <button type="button" className={styles.extra} ref={switchButton} onClick={switchView}>On record</button>}
           </figcaption>
-        </figure>
+        </figure>}
         <div className="press-intro">{children}</div>
       </div>
     </section>
