@@ -50,6 +50,44 @@ export function Cover({ section, children }: { section: typeof sections[number];
     restoreFocus.current = false;
   }, [records]);
   const film = useRef<HTMLVideoElement>(null);
+  const pending = useRef<AbortController | null>(null);
+  const loaded = useRef<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  function stopFilm() {
+    pending.current?.abort();
+    pending.current = null;
+    setLoading(false);
+    film.current?.pause();
+  }
+
+  async function playFilm(video: HTMLVideoElement) {
+    // Buffer the three seconds before replacing the still image.
+    if (pending.current) return;
+    const request = new AbortController();
+    pending.current = request;
+    setLoading(true);
+    try {
+      if (!loaded.current) {
+        const response = await fetch("/press/two-keyboards.mp4", { signal: request.signal });
+        if (!response.ok) return;
+        const data = await response.blob();
+        if (request.signal.aborted) return;
+        loaded.current = URL.createObjectURL(data);
+        video.src = loaded.current;
+      }
+      video.currentTime = 0;
+      await video.play();
+    } catch {
+      if (!request.signal.aborted) setPlaying(false);
+    } finally {
+      if (pending.current === request) {
+        pending.current = null;
+        setLoading(false);
+      }
+    }
+  }
+
   useEffect(() => {
     if (section === "Music") {
       const onHash = () => { if (location.hash === "#on-record") setRecords(true); };
@@ -59,23 +97,26 @@ export function Cover({ section, children }: { section: typeof sections[number];
     const video = film.current;
     if (!video) return;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const stop = () => video.pause();
-    if (!motion.matches) video.play().catch(() => setPlaying(false));
-    motion.addEventListener("change", stop);
-    return () => motion.removeEventListener("change", stop);
+    if (!motion.matches) void playFilm(video);
+    motion.addEventListener("change", stopFilm);
+    return () => {
+      motion.removeEventListener("change", stopFilm);
+      stopFilm();
+      if (loaded.current) URL.revokeObjectURL(loaded.current);
+      loaded.current = null;
+    };
   }, [section]);
   function move(step: number) {
-    film.current?.pause();
+    stopFilm();
     setSlide(i => (i + step + photos.length) % photos.length);
   }
   function toggleIntro() {
     const video = film.current;
     if (!video) return;
-    if (playing) video.pause();
+    if (playing || loading) stopFilm();
     else {
       setSlide(0);
-      video.currentTime = 0;
-      video.play().catch(() => setPlaying(false));
+      void playFilm(video);
     }
   }
   return (
@@ -98,7 +139,7 @@ export function Cover({ section, children }: { section: typeof sections[number];
           {section === "Home" && <>
             <video ref={film} className={styles.film} data-playing={playing} playsInline muted preload="none"
               aria-label="A finger plays a piano key, then releases a computer spacebar."
-              src="/press/two-keyboards.mp4" onPlaying={() => setPlaying(true)}
+              data-film="/press/two-keyboards.mp4" onPlaying={() => setPlaying(true)}
               onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setPlaying(false)}/>
             <Stamp/>
           </>}
@@ -106,7 +147,7 @@ export function Cover({ section, children }: { section: typeof sections[number];
             <span aria-live="polite" aria-atomic="true">{playing ? "Two keyboards" : <>0{slide+1} / 04 &nbsp; {caption}</>}</span>
             <button type="button" aria-label="Previous photograph" onClick={()=>move(-1)}><Arrow/></button>
             <button type="button" aria-label="Next photograph" onClick={()=>move(1)}><Arrow/></button>
-            {section === "Home" && <button type="button" className={styles.extra} onClick={toggleIntro}>{playing ? "Skip intro" : "Replay intro"}</button>}
+            {section === "Home" && <button type="button" className={styles.extra} onClick={toggleIntro}>{playing ? "Skip intro" : loading ? "Cancel intro" : "Replay intro"}</button>}
             {section === "Music" && <button type="button" className={styles.extra} ref={switchButton} onClick={switchView}>On record</button>}
           </figcaption>
         </figure>}

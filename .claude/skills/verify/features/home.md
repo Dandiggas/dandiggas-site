@@ -16,3 +16,7 @@ On Music, watch Aura change to Lil Bro. Pause, step through seven covers and ope
 Switch to photographs and back. Follow Karma to both services. Return to On record.
 Check reduced motion and phone widths. Save separate shots for the film, records and Karma.
 Open photographs after the return. Use Browse On record again. Verify the record and the full Music heading appear below the menu.
+
+Run node .claude/skills/verify/scripts/slow-cover.mjs to check delayed media.
+The photograph stays visible while the film downloads. The current sleeve stays visible while the next cover loads.
+Run VERIFY_OUT=.agent/proof/verify node .claude/skills/verify/scripts/cover-navigation.mjs to check cancellation, a failed download and manual skipping before the new sleeve arrives.

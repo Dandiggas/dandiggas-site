@@ -13,6 +13,7 @@ export function OnRecord({ showPhotos, switchButton }: { showPhotos: () => void;
   const [visible, setVisible] = useState(false);
   const figure = useRef<HTMLElement>(null);
   const [announcement, setAnnouncement] = useState("");
+  const [ready, setReady] = useState<number | null>(null);
   const track = tracks[index];
   const next = tracks[(index + 1) % tracks.length];
 
@@ -28,6 +29,18 @@ export function OnRecord({ showPhotos, switchButton }: { showPhotos: () => void;
       motion.removeEventListener("change", update);
     };
   }, []);
+
+  // Keep the current sleeve still until both sides of the transition can render.
+  useEffect(() => {
+    const images = figure.current!.querySelectorAll("img");
+    const vinyl = new window.Image();
+    vinyl.src = "/press/vinyl.jpg";
+    let active = true;
+    Promise.all([...Array.from(images), vinyl].map(image => image.decode()))
+      .then(() => { if (active) setReady(index); })
+      .catch(() => { if (active) setPaused(true); });
+    return () => { active = false; };
+  }, [index]);
 
   function move(step: number, manual = true) {
     setResting(paused);
@@ -47,9 +60,10 @@ export function OnRecord({ showPhotos, switchButton }: { showPhotos: () => void;
     }}>
       <button className={styles.player} type="button" onClick={toggle}
         aria-label={action + " the record display"}>
-        <span key={index} className={styles.scene} data-running={!paused && visible} data-resting={resting}>
+        <span key={index} className={styles.scene} data-running={!paused && visible && ready === index} data-resting={resting || ready !== index}>
           <span className={styles.disc}><span className={styles.label}/></span>
           <span className={styles.sleeve}>
+            <span aria-hidden="true" className={styles.loadingTitle}>{track.title}</span>
             <Image src={track.cover} alt="" fill unoptimized loading="eager"/>
             <Image className={styles.next} src={next.cover} alt="" fill unoptimized loading="eager"/>
           </span>
