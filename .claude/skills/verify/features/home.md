@@ -20,3 +20,9 @@ Open photographs after the return. Use Browse On record again. Verify the record
 Run node .claude/skills/verify/scripts/slow-cover.mjs to check delayed media.
 The photograph stays visible while the film downloads. The current sleeve stays visible while the next cover loads.
 Run VERIFY_OUT=.agent/proof/verify node .claude/skills/verify/scripts/cover-navigation.mjs to check cancellation, a failed download and manual skipping before the new sleeve arrives.
+
+## Audio in the record caption
+Run node .claude/skills/verify/scripts/previews.mjs. Check Home playback, the seven record endings,
+the keyboard, all available catalogue sleeves, and the handoff to photos and live video.
+At 320, 390 and 1440 pixels, inspect the four controls in the original caption.
+Check that the sleeve, title and audible MP3 change together. Keep external streams blocked.

@@ -1,3 +1,4 @@
+import { RecordCard } from "@/components/press/Previews";
 import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { releases } from "@/lib/music";
@@ -10,15 +11,8 @@ export function Releases() {
   return (
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
       {releases.map((release) => {
-        const external = Boolean(release.url);
         return (
-          <a
-            key={release.cover}
-            href={release.url ?? "#"}
-            target={external ? "_blank" : undefined}
-            rel={external ? "noopener noreferrer" : undefined}
-            className="group block"
-          >
+          <RecordCard song={release} key={release.cover + release.title} art={
             <Tilt className="relative aspect-square overflow-hidden rounded-lg border border-music-hairline">
               <Image
                 src={release.cover}
@@ -29,6 +23,7 @@ export function Releases() {
               />
               <span className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/20" />
             </Tilt>
+          }>
             <p className="mt-2 flex items-center gap-1 text-sm font-medium text-music-fg">
               <span className="truncate">{release.title}</span>
               <ArrowUpRight
@@ -43,7 +38,7 @@ export function Releases() {
             <p className="text-xs text-music-muted/80">
               {release.year} · {release.role}
             </p>
-          </a>
+          </RecordCard>
         );
       })}
     </div>

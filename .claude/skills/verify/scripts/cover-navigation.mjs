@@ -21,10 +21,10 @@ try {
     await route.continue();
   });
   await p.goto(base+"/music",{waitUntil:"domcontentloaded"});
-  await p.getByRole("button",{name:"Pause records"}).click();
+
   await p.getByRole("button",{name:"Next record"}).click();
   await p.waitForTimeout(300);
-  const record=p.getByRole("button",{name:"Play the record display"});
+  const record=p.getByRole("button",{name:/Lil Bro preview/});
   const cover=record.locator("img").first();
   expect(await cover.evaluate(el=>el.naturalWidth)).toBe(0);
   await p.screenshot({path:process.env.VERIFY_OUT+"/loading-sleeve.png"});

@@ -38,24 +38,17 @@ figure button.player {
   background:linear-gradient(90deg,#0002,transparent .5%,#fff2 1%,#0001 1.7%,transparent 2.2%,transparent 99.5%,#0003),linear-gradient(135deg,#fff1,transparent 56%);
 }
 .next {opacity:0}
-.progress {position:absolute; height:2px; bottom:0; left:0; right:0; background:#fa4625; transform-origin:left; transform:scaleX(0)}
-@keyframes slide {0%,2.35%,91.6%,100% {transform:translateX(32%)} 17.35%,78.38% {transform:none}}
-@keyframes reveal {0%,2.35%,91.6%,100% {transform:translateX(33.3%)} 17.35%,78.38% {transform:translateX(66%)}}
-@keyframes turn {0%,6.18% {transform:none} 88.53%,100% {transform:rotate(360deg)}}
-@keyframes swap {0%,92.8% {opacity:0} 100% {opacity:1}}
-@keyframes elapsed {to {transform:scaleX(1)}}
-.scene .sleeve {animation-name:slide; animation-timing-function:ease-in-out}
-.scene .disc {animation-name:reveal; animation-timing-function:ease-in-out}
-.scene .label {animation-name:turn; animation-timing-function:linear}
-.scene .next {animation-name:swap; animation-timing-function:linear}
-.scene .progress {animation-name:elapsed; animation-timing-function:linear}
-.scene :is(.sleeve,.disc,.label,.next,.progress) {animation-duration:6.8s !important; animation-iteration-count:infinite !important}
-figure:has(.caption a:focus) .scene *,
-.scene[data-running=false] * {animation-play-state:paused}
-@media(hover:hover) {
-  figure:has(.caption a:hover) .scene * {animation-play-state:paused}
+@keyframes spin {to {transform:translateX(66%) rotate(360deg)}}
+@keyframes arrive {from {opacity:.38; transform:translateX(-7%)}}
+@media(prefers-reduced-motion:no-preference){
+  .scene .disc {animation:spin 4s linear infinite paused}
+  .scene[data-running=true] .disc {animation-play-state:running}
+  .scene .sleeve {animation:arrive .39s ease-out}
 }
-.scene[data-resting=true] * {animation-name:none}
+figure .caption button:first-of-type {color:var(--red)}
+.caption a {flex:1}
+.caption small {flex-shrink:0}
+.caption b {max-width:100%; overflow:hidden; text-overflow:ellipsis}
 figure .caption button:first-of-type svg {rotate:0deg}
 .back svg {rotate:180deg}
 .caption a {display:flex; align-items:center; margin-right:auto; min-width:0; column-gap:.7em; white-space:nowrap}
@@ -111,4 +104,10 @@ figure .caption button:first-of-type svg {rotate:0deg}
 }
 @media(prefers-reduced-motion:reduce){
   .pair a:hover img {transform:none}
+}
+
+@media(max-width:760px) {
+  .caption a {display:grid; grid-template-columns:max-content minmax(0,1fr); gap:3px 6px}
+  .caption a em {grid-column:1/-1}
+  figure .caption button {width:clamp(32px,9vw,42px); padding:0}
 }

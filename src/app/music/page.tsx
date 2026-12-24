@@ -1,3 +1,4 @@
+import { MusicPreviews } from "@/components/press/Previews";
 import { Karma } from "@/components/press/Karma";
 import { Cover, Arrow } from "@/components/press/Cover";
 import type { Metadata } from "next";
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
 
 export default function MusicPage() {
   return (
+    <MusicPreviews>
     <div className="bg-music-bg text-music-fg edition">
       <Cover section="Music">
         <h2>In the studio.<br/>On stage.</h2>
@@ -166,5 +168,6 @@ export default function MusicPage() {
         <ContactCTA />
       </section>
     </div>
+    </MusicPreviews>
   );
 }

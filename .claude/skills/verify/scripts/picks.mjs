@@ -54,14 +54,14 @@ async function visit(width,reduce) {
   await expect(caption).toContainText("Aura");
   await page.waitForTimeout(1550);
   await shot("Records");
-  if(!reduce) {
-    await expect(caption).toContainText("Lil Bro",{timeout:8500});
-    await button("Pause records").click();
-    await button("Previous record").click();
-  } else {
-    await expect(button("Play records")).toBeVisible();
-    expect(await caption.evaluate(a=>a.closest('figure').getAnimations({subtree:true}).length)).toBe(0);
-  }
+  const audio=page.locator("audio");
+  if(await button("Play Aura").isVisible()) await button("Play Aura").click();
+  await expect(button("Pause Aura")).toBeVisible();
+  if(reduce) expect(await caption.evaluate(a=>a.closest('figure').getAnimations({subtree:true}).length)).toBe(0);
+  await audio.evaluate(a=>{a.currentTime=a.duration-.2});
+  await expect(caption).toContainText("Lil Bro");
+  await button("Pause Lil Bro").click();
+  await button("Previous record").click();
   console.log(width,reduce,"record start and motion OK");
   for (const t of tracks) {
     await expect(caption).toContainText(t.title);
@@ -69,12 +69,11 @@ async function visit(width,reduce) {
     await button("Next record").click();
   }
   await expect(caption).toContainText("Aura");
-  await button("Play records").click();
-  await button("Pause the record display").click();
-  await button("Play the record display").click();
-  await caption.focus();
-  const recordAnimations = page.locator('figure[aria-label="On record"] button').first();
-  await expect.poll(()=>recordAnimations.evaluate(el=>el.getAnimations({subtree:true}).map(anim=>anim.playState))).toEqual(Array(5).fill("paused"));
+  await expect(button("Pause Aura")).toBeVisible();
+  await button("Pause Aura").click();
+  await button("Play Aura preview").click();
+  await button("Pause Aura preview").click();
+  await expect(button("Play Aura")).toBeVisible();
   await button("Show photographs").press("Enter");
   await expect(button("On record")).toBeFocused();
   await button("Next photograph").click();

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRecords } from "@/components/press/Previews";
+import { useEffect, useState } from "react";
 import { Play } from "@phosphor-icons/react";
 import { gigs, type Gig } from "@/lib/music";
 
@@ -62,13 +63,21 @@ function VideoCard({
 export function LiveVideos() {
   const [active, setActive] = useState<string | null>(null);
   const [featured, ...rest] = gigs;
+  const player = useRecords();
+  useEffect(() => {
+    if (player?.playing) setActive(null);
+  }, [player?.playing]);
+  function watch(id: string) {
+    player?.pause();
+    setActive(id);
+  }
 
   return (
     <div className="space-y-4">
       <VideoCard
         gig={featured}
         active={active === featured.id}
-        onPlay={() => setActive(featured.id)}
+        onPlay={() => watch(featured.id)}
       />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {rest.map((gig) => (
@@ -76,7 +85,7 @@ export function LiveVideos() {
             key={gig.id}
             gig={gig}
             active={active === gig.id}
-            onPlay={() => setActive(gig.id)}
+            onPlay={() => watch(gig.id)}
           />
         ))}
       </div>

@@ -1,3 +1,4 @@
+import { RecordCard } from "@/components/press/Previews";
 import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { credits } from "@/lib/music";
@@ -9,15 +10,8 @@ export function Credits() {
   return (
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
       {credits.map((credit) => {
-        const external = Boolean(credit.url);
         return (
-          <a
-            key={credit.cover + credit.title}
-            href={credit.url ?? "#"}
-            target={external ? "_blank" : undefined}
-            rel={external ? "noopener noreferrer" : undefined}
-            className="group block"
-          >
+          <RecordCard song={credit} key={credit.cover + credit.title} art={
             <Tilt className="relative aspect-square overflow-hidden rounded-lg border border-music-hairline">
               <Image
                 src={credit.cover}
@@ -30,6 +24,7 @@ export function Credits() {
                 {credit.role}
               </span>
             </Tilt>
+          }>
             <p className="mt-2 flex items-center gap-1 text-sm font-medium text-music-fg">
               <span className="truncate">{credit.title}</span>
               <ArrowUpRight
@@ -42,7 +37,7 @@ export function Credits() {
               {credit.artist}
             </p>
             <p className="text-xs text-music-muted/80">{credit.year}</p>
-          </a>
+          </RecordCard>
         );
       })}
     </div>

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import styles from "./Picks.module.css";
+import { useRecords } from "./Previews";
 import { OnRecord } from "./OnRecord";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -34,7 +35,8 @@ export function Cover({ section, children }: { section: typeof sections[number];
   const number = sections.indexOf(section);
   const [slide, setSlide] = useState(number);
   const [src, caption, alt] = photos[slide];
-  const [records, setRecords] = useState(section === "Music");
+  const player = useRecords();
+  const records = section === "Music" && !player?.photos;
   const [playing, setPlaying] = useState(false);
   const switchButton = useRef<HTMLButtonElement>(null);
   const restoreFocus = useRef(false);
@@ -43,7 +45,7 @@ export function Cover({ section, children }: { section: typeof sections[number];
       history.replaceState(history.state, "", location.pathname + location.search);
     }
     restoreFocus.current = true;
-    setRecords(!records);
+    player?.showPhotos(records);
   }
   useEffect(() => {
     if (restoreFocus.current) switchButton.current?.focus({ preventScroll: true });
@@ -90,7 +92,7 @@ export function Cover({ section, children }: { section: typeof sections[number];
 
   useEffect(() => {
     if (section === "Music") {
-      const onHash = () => { if (location.hash === "#on-record") setRecords(true); };
+      const onHash = () => { if (location.hash === "#on-record") player?.showPhotos(false); };
       window.addEventListener("hashchange", onHash);
       return () => window.removeEventListener("hashchange", onHash);
     }
@@ -132,6 +134,7 @@ export function Cover({ section, children }: { section: typeof sections[number];
       )}
       <div className="press-spread">
         {records ? <OnRecord showPhotos={switchView} switchButton={switchButton} /> : <figure onKeyDown={event => {
+        if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
           if (event.key === "ArrowLeft") move(-1);
           if (event.key === "ArrowRight") move(1);
         }}>

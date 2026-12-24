@@ -21,6 +21,10 @@ try {
   });
   await p.goto(base+"/music",{waitUntil:"domcontentloaded"});
   const caption=p.locator("figure figcaption a");
+  const play=p.getByRole("button",{name:"Play Aura",exact:true});
+  await expect(p.locator("audio")).toHaveAttribute("src",/aura.mp3/);
+  if(await play.isVisible()) await play.click();
+  await p.waitForFunction(()=>document.querySelector("audio").currentTime>0);
   await p.waitForTimeout(7450);
   console.log("Waiting for sleeve",await caption.innerText());
   await expect(caption).toContainText("Aura",{timeout:600});
