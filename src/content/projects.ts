@@ -60,14 +60,6 @@ export const PROJECTS: Project[] = [
     actions: [{ label: "Read write-up", href: "/posts/tracking-my-agents-usage-limits" }],
   },
   {
-    title: "Screen Studio MCP",
-    pill: "Open source",
-    description:
-      "Record and edit Screen Studio videos from Claude Code, Codex or any MCP client.",
-    tech: ["TypeScript", "MCP", "npm"],
-    actions: [{ label: "GitHub", href: "https://github.com/Dandiggas/screenstudio-mcp", external: true }],
-  },
-  {
     title: "CodeMap Studio",
     pill: "Open source",
     description:
