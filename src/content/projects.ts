@@ -60,6 +60,46 @@ export const PROJECTS: Project[] = [
     actions: [{ label: "Read write-up", href: "/posts/tracking-my-agents-usage-limits" }],
   },
   {
+    title: "Screen Studio MCP",
+    pill: "Open source",
+    description:
+      "Record and edit Screen Studio videos from Claude Code, Codex or any MCP client.",
+    tech: ["TypeScript", "MCP", "npm"],
+    actions: [{ label: "GitHub", href: "https://github.com/Dandiggas/screenstudio-mcp", external: true }],
+  },
+  {
+    title: "CodeMap Studio",
+    pill: "Open source",
+    description:
+      "Map how code, infrastructure and build jobs connect across Rust, Python, TypeScript and Go.",
+    tech: ["Python", "Rust", "CI"],
+    actions: [{ label: "GitHub", href: "https://github.com/Dandiggas/codemap", external: true }],
+  },
+  {
+    title: "three-tests",
+    pill: "Open source",
+    description:
+      "A Claude Code skill that makes agents prove code changes with end-to-end, property or parity tests.",
+    tech: ["Agent skill", "Testing"],
+    actions: [{ label: "GitHub", href: "https://github.com/Dandiggas/three-tests", external: true }],
+  },
+  {
+    title: "Nord Stage 3 MCP",
+    pill: "Open source",
+    description:
+      "Control a Nord Stage 3 keyboard over USB from an AI agent for gig prep and backup restore.",
+    tech: ["Python", "USB", "MCP"],
+    actions: [{ label: "GitHub", href: "https://github.com/Dandiggas/nord-stage3-mcp", external: true }],
+  },
+  {
+    title: "Recruiter Due Diligence",
+    pill: "Open source",
+    description:
+      "Check if a recruiter is real and read take-home code inside a locked Docker container.",
+    tech: ["Agent skill", "Docker", "Security"],
+    actions: [{ label: "GitHub", href: "https://github.com/Dandiggas/recruiter-due-diligence", external: true }],
+  },
+  {
     title: "ShadowScout",
     description:
       "An agent that checks a new AI tool against company policy before anyone adopts it.",

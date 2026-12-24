@@ -8,7 +8,7 @@ export function KeepUp() {
       <div>
         <h3 className="h3">Keep up</h3>
         <p className="small">A new post most weeks.</p>
-        <FollowRow items={["rss", "x", "linkedin", "now"]} />
+        <FollowRow items={["rss", "x", "github", "linkedin", "now"]} />
       </div>
       <Subscribe note="One email per post." />
     </section>

@@ -5,6 +5,8 @@ export const LINKS = {
   linkedin: "https://www.linkedin.com/in/daniel-adekugbe-11a71859/",
   x: "https://x.com/Dandiggastech",
   xHandle: "@Dandiggastech",
+  techTiktok: "https://www.tiktok.com/@dandiggastech",
+  techTiktokHandle: "@dandiggastech",
   tiktok: "https://tiktok.com/@dandiggas",
   instagram: "https://instagram.com/dandiggas",
   rss: "/feed.xml",

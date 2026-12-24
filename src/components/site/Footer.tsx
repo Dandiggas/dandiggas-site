@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LINKS } from "@/lib/links";
-import { LinkedInIcon, MailIcon, NowIcon, RssIcon, XIcon } from "./icons";
+import { LinkedInIcon, MailIcon, NowIcon, RssIcon, TikTokIcon, XIcon } from "./icons";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -38,6 +38,7 @@ export function Footer() {
             <li><a href={LINKS.rss}><RssIcon />RSS</a></li>
             <li><Link href={LINKS.subscribe}><MailIcon />Email, one per post</Link></li>
             <li><a href={LINKS.x} {...ext}><XIcon />X <span className="h">{LINKS.xHandle}</span></a></li>
+            <li><a href={LINKS.techTiktok} {...ext}><TikTokIcon />TikTok <span className="h">{LINKS.techTiktokHandle}</span></a></li>
             <li><a href={LINKS.linkedin} {...ext}><LinkedInIcon />LinkedIn</a></li>
             <li><Link href={LINKS.now}><NowIcon />Now</Link></li>
           </ul>
@@ -46,8 +47,8 @@ export function Footer() {
           <h4>Elsewhere</h4>
           <ul>
             <li><a href={LINKS.github} {...ext}>GitHub</a></li>
-            <li><a href={LINKS.tiktok} {...ext}>TikTok</a></li>
-            <li><a href={LINKS.instagram} {...ext}>Instagram</a></li>
+            <li><a href={LINKS.tiktok} {...ext}>TikTok (music)</a></li>
+            <li><a href={LINKS.instagram} {...ext}>Instagram (music)</a></li>
           </ul>
         </div>
       </div>

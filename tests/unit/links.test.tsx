@@ -16,9 +16,16 @@ describe("links", () => {
     expect(container.querySelector(`a[href="${LINKS.x}"]`)).not.toBeNull();
     expect(container.querySelector('a[href="https://x.com/dandiggas"]')).toBeNull();
   });
+  it("tech TikTok points at @dandiggastech and renders in the footer", () => {
+    expect(LINKS.techTiktok).toBe("https://www.tiktok.com/@dandiggastech");
+    expect(LINKS.techTiktokHandle).toBe("@dandiggastech");
+    const { container } = render(<Footer />);
+    expect(container.querySelector(`a[href="${LINKS.techTiktok}"]`)).not.toBeNull();
+    expect(container.querySelector(`a[href="${LINKS.tiktok}"]`)?.textContent).toContain("music");
+  });
   it("the footer renders it, plus RSS, LinkedIn and Now", () => {
     const { container } = render(<Footer />);
-    for (const href of [LINKS.x, LINKS.rss, LINKS.linkedin, LINKS.now, LINKS.subscribe]) {
+    for (const href of [LINKS.x, LINKS.techTiktok, LINKS.rss, LINKS.linkedin, LINKS.now, LINKS.subscribe]) {
       expect(container.querySelector(`a[href="${href}"]`)).not.toBeNull();
     }
   });
