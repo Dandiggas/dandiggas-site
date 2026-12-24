@@ -13,7 +13,11 @@ describe("newsletter config", () => {
       action: "https://buttondown.com/api/emails/embed-subscribe/dan",
     });
   });
-  it("the default build has no username (no account yet)", () => {
-    expect(getNewsletterConfig().enabled).toBe(false);
+  it("the default build points at the live Buttondown newsletter (adekugbe)", () => {
+    expect(getNewsletterConfig()).toEqual({
+      enabled: true,
+      username: "adekugbe",
+      action: "https://buttondown.com/api/emails/embed-subscribe/adekugbe",
+    });
   });
 });

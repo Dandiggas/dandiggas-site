@@ -2,14 +2,15 @@ import { test, expect } from "@playwright/test";
 import { READY_URL } from "../../playwright.config";
 
 const ACTION = "https://buttondown.com/api/emails/embed-subscribe/example";
+const DEFAULT_ACTION = "https://buttondown.com/api/emails/embed-subscribe/adekugbe";
 
 for (const route of ["/tech#subscribe", "/posts/my-agents-say-done", "/now"]) {
-  test(`coming soon state (no username): ${route}`, async ({ page }) => {
+  test(`default build is ready for Buttondown: ${route}`, async ({ page }) => {
     await page.goto(route);
-    const box = page.locator('.subscribe[data-state="coming-soon"]').last();
-    await expect(box.locator('input[type="email"]')).toBeDisabled();
-    await expect(box.getByRole("button", { name: "Get the next post" })).toBeDisabled();
-    await expect(box.getByRole("link", { name: "RSS feed" })).toHaveAttribute("href", "/feed.xml");
+    const box = page.locator('.subscribe[data-state="ready"]').last();
+    await expect(box.locator('form')).toHaveAttribute("action", DEFAULT_ACTION);
+    await expect(box.locator('input[type="email"]')).toBeEnabled();
+    await expect(box.getByRole("button", { name: "Get the next post" })).toBeEnabled();
   });
 }
 
